@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Loan &amp; Debt Payoff Calculator (Step-by-Step)</title>
+  <meta name="description" content="Calculate how fast you can pay off student loans, auto loans, or credit card debt. Compare minimum payments vs. extra monthly payments with a live payoff curve." />
+  <link rel="canonical" href="https://calculators.andrewkennon.com/loan-payoff-calculator" />
+  <meta property="og:title" content="Student Loan &amp; Debt Payoff Calculator" />
+  <meta property="og:description" content="See exact payoff months, total interest, and money saved by adding extra monthly payments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calculators.andrewkennon.com/loan-payoff-calculator" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Student Loan & Debt Payoff Calculator",
+    "url": "https://calculators.andrewkennon.com/loan-payoff-calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/hypothesis-test-calculator">Hypothesis Test</a>
+        <a href="/confidence-interval-calculator">Confidence Interval</a>
+        <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
+        <a class="active" href="/loan-payoff-calculator">Loan Payoff</a>
+        <a href="/compound-interest-calculator">Compound Interest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Student Loan &amp; Debt Payoff Calculator</h1>
+      <p>Enter your loan balance, APR, and monthly payment to see your exact payoff timeline, total interest paid, and how much an extra monthly payment saves.</p>
+    </section>
+
+    <section class="calc-grid">
+      <div class="card">
+        <h2>Loan Inputs</h2>
+        <div class="field"><label for="loanBal">Current Balance ($)</label><input id="loanBal" type="number" step="500" min="1" value="28500"></div>
+        <div class="field"><label for="loanApr">Annual Interest Rate (APR %)</label><input id="loanApr" type="number" step="0.1" min="0" value="6.2"></div>
+        <div class="field"><label for="loanPay">Current Monthly Payment ($)</label><input id="loanPay" type="number" step="10" min="1" value="320"></div>
+        <div class="field"><label for="loanExtra">Extra Monthly Payment ($)</label><input id="loanExtra" type="number" step="10" min="0" value="100"></div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div id="loanBanner" class="verdict info">Calculating payoff schedule...</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-label">New Payoff Time</div><div class="kpi-value" id="lTime">—</div></div>
+            <div class="kpi"><div class="kpi-label">Months Saved</div><div class="kpi-value" id="lSavedMo">—</div></div>
+            <div class="kpi"><div class="kpi-label">Total Interest (New)</div><div class="kpi-value" id="lInt">—</div></div>
+            <div class="kpi"><div class="kpi-label">Interest Saved</div><div class="kpi-value" id="lSavedInt">—</div></div>
+          </div>
+          <div class="chart-box">
+            <svg id="loanSvg" viewBox="0 0 640 210" role="img" aria-label="Loan balance payoff comparison"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Step-by-Step Amortization Math</h2>
+          <div id="loanSteps" class="steps-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section card">
+      <h2>Debt Payoff FAQ</h2>
+      <div class="faq-item">
+        <h3>What happens if my monthly payment is less than the monthly interest?</h3>
+        <p>Your balance will grow instead of shrink (negative amortization). Your monthly payment must exceed <code>Balance &times; (APR / 12)</code> to make progress.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Avalanche vs. Snowball when paying off multiple loans?</h3>
+        <p>Mathematically, paying extra toward the highest-APR loan first (<strong>Debt Avalanche</strong>) saves the most total interest. Paying off the smallest balance first (<strong>Debt Snowball</strong>) frees up cash flow faster.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
+      <span><a href="/">All Calculators</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/stats-math.js"></script>
+  <script>
+    function simLoan(bal, apr, pay) {
+      const r = apr / 100 / 12;
+      if (pay <= bal * r) return { ok: false };
+      let b = bal, m = 0, totInt = 0;
+      const pts = [b];
+      while (b > 0.01 && m < 600) {
+        m++;
+        const interest = b * r;
+        const p = Math.min(pay, b + interest);
+        b = Math.max(0, b + interest - p);
+        totInt += interest;
+        pts.push(b);
+      }
+      return { ok: true, months: m, totalInt: totInt, pts };
+    }
+
+    function drawLoanChart(pBase, pFast) {
+      const svg = document.getElementById('loanSvg');
+      const W = 640, H = 210, padL = 55, padR = 20, padT = 18, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxM = Math.max(pBase.length - 1, 1);
+      const maxB = Math.max(pBase[0], 1);
+      const toX = i => padL + (i / maxM) * plotW;
+      const toY = v => padT + plotH - (v / maxB) * plotH;
+      const pathFor = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${toX(i)} ${toY(v)}`).join(' ');
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#94a3b8" />
+        <path d="${pathFor(pBase)}" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4" />
+        <path d="${pathFor(pFast)}" fill="none" stroke="#0d9488" stroke-width="3" />
+        <text x="${padL + 8}" y="${padT + 14}" font-size="11" fill="#0d9488" font-weight="700">Teal: With Extra Payment</text>
+        <text x="${padL + 170}" y="${padT + 14}" font-size="11" fill="#64748b" font-weight="600">Dashed: Current Payment</text>
+        <text x="${padL}" y="${H - 8}" font-size="11" fill="#475569">Month 0</text>
+        <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#475569">Month ${maxM}</text>
+      `;
+    }
+
+    function updateLoan() {
+      const bal = +document.getElementById('loanBal').value || 0;
+      const apr = +document.getElementById('loanApr').value || 0;
+      const pay = +document.getElementById('loanPay').value || 0;
+      const extra = +document.getElementById('loanExtra').value || 0;
+      const r = apr / 100 / 12;
+      const firstInt = bal * r;
+
+      const base = simLoan(bal, apr, pay);
+      const fast = simLoan(bal, apr, pay + extra);
+      const banner = document.getElementById('loanBanner');
+
+      if (!base.ok || !fast.ok) {
+        banner.className = 'verdict reject';
+        banner.textContent = `Monthly payment must exceed first month's interest (${fmtMoney2(firstInt)}) to pay down the loan.`;
+        return;
+      }
+
+      const savedMo = base.months - fast.months;
+      const savedInt = base.totalInt - fast.totalInt;
+      banner.className = 'verdict fail';
+      banner.textContent = `Debt-free in ${Math.floor(fast.months / 12)} yrs ${fast.months % 12} mos (saving ${fmtMoney(savedInt)} in interest).`;
+
+      document.getElementById('lTime').textContent = `${Math.floor(fast.months / 12)}y ${fast.months % 12}m`;
+      document.getElementById('lSavedMo').textContent = `${savedMo} mos`;
+      document.getElementById('lInt').textContent = fmtMoney(fast.totalInt);
+      document.getElementById('lSavedInt').textContent = fmtMoney(savedInt);
+
+      drawLoanChart(base.pts, fast.pts);
+
+      document.getElementById('loanSteps').innerHTML = `
+        <div class="step-item"><div class="step-title">Step 1: Monthly Interest Rate</div><div class="math-block">r = ${apr}% / 12 = ${fmt(r, 6)}</div></div>
+        <div class="step-item"><div class="step-title">Step 2: Month 1 Interest vs. Principal</div><div class="math-block">Month 1 Interest = ${fmtMoney(bal)} &times; ${fmt(r, 6)} = ${fmtMoney2(firstInt)}<br>Month 1 Principal Reduction = ${fmtMoney2(pay + extra)} - ${fmtMoney2(firstInt)} = <strong>${fmtMoney2(pay + extra - firstInt)}</strong></div></div>
+        <div class="step-item"><div class="step-title">Step 3: Payoff Formula</div><div class="math-block">N = -ln(1 - (r &middot; B) / P) / ln(1 + r) = <strong>${fast.months} months</strong></div></div>
+      `;
+    }
+
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', updateLoan));
+    updateLoan();
+  </script>
+</body>
+</html>

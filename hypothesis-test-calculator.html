@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hypothesis Test &amp; P-Value Visualizer (Step-by-Step Z &amp; t Tests)</title>
+  <meta name="description" content="Free step-by-step hypothesis test and p-value calculator for 1-sample Z, 1-sample t, 1-proportion Z, and 2-sample t-tests. Live shaded curve and exam-ready conclusion." />
+  <link rel="canonical" href="https://calculators.andrewkennon.com/hypothesis-test-calculator" />
+  <meta property="og:title" content="Hypothesis Test &amp; P-Value Visualizer — Step-by-Step" />
+  <meta property="og:description" content="Calculate Z and t test statistics, p-values, and critical regions with a live shaded distribution curve and 5-step worked solution." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calculators.andrewkennon.com/hypothesis-test-calculator" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Hypothesis Test & P-Value Visualizer",
+    "url": "https://calculators.andrewkennon.com/hypothesis-test-calculator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When do I use a Z-test vs. a t-test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use a 1-sample Z-test when the population standard deviation (sigma) is known. Use a 1-sample t-test when sigma is unknown and you only have the sample standard deviation (s)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you decide whether to reject the null hypothesis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compare the p-value to your significance level alpha. If p is less than or equal to alpha (for example, p <= 0.05), reject H0. If p > alpha, fail to reject H0."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="/hypothesis-test-calculator">Hypothesis Test</a>
+        <a href="/confidence-interval-calculator">Confidence Interval</a>
+        <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
+        <a href="/loan-payoff-calculator">Loan Payoff</a>
+        <a href="/compound-interest-calculator">Compound Interest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Hypothesis Test &amp; P-Value Visualizer</h1>
+      <p>Run 1-sample Z, 1-sample t, 1-proportion Z, and Welch's 2-sample t-tests with a live shaded distribution curve, 5-step worked solution, and plain-English conclusion.</p>
+    </section>
+
+    <section class="calc-grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+          <h2 style="margin:0;">Test Setup</h2>
+          <select id="presetSelect" aria-label="Load classroom example" style="width:auto;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:8px;font-size:0.82rem;">
+            <option value="">Classroom Examples...</option>
+            <option value="z1">1-Sample Z: Exam Mean</option>
+            <option value="t1">1-Sample t: Coffee Fill Weight</option>
+            <option value="p1">1-Prop Z: Survey Support</option>
+            <option value="t2">2-Sample t: Study Method A vs B</option>
+          </select>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Hypothesis test type">
+          <button class="tab-btn active" data-test="z1">1-Sample Z</button>
+          <button class="tab-btn" data-test="t1">1-Sample t</button>
+          <button class="tab-btn" data-test="p1">1-Prop Z</button>
+          <button class="tab-btn" data-test="t2">2-Sample t</button>
+        </div>
+
+        <div id="dataModeWrap" class="field">
+          <label>Data Input Mode</label>
+          <div class="tabs" style="margin-bottom:0;">
+            <button class="tab-btn active" id="modeSummaryBtn" type="button">Summary Stats</button>
+            <button class="tab-btn" id="modeRawBtn" type="button">Paste Raw Data</button>
+          </div>
+        </div>
+
+        <div id="inputsContainer"></div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="tailSelect">Alternative Hypothesis (H<sub>a</sub>)</label>
+            <select id="tailSelect">
+              <option value="two">Two-tailed (&ne;)</option>
+              <option value="left">Left-tailed (&lt;)</option>
+              <option value="right">Right-tailed (&gt;)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alphaInput">Significance Level (&alpha;)</label>
+            <select id="alphaInput">
+              <option value="0.10">0.10 (10%)</option>
+              <option value="0.05" selected>0.05 (5%)</option>
+              <option value="0.01">0.01 (1%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div id="verdictBanner" class="verdict info">Enter values to run the test.</div>
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label" id="statLabel">Test Statistic</div>
+              <div class="kpi-value" id="statVal">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">p-Value</div>
+              <div class="kpi-value" id="pVal">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Critical Value(s)</div>
+              <div class="kpi-value" id="critVal">—</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Degrees of Freedom</div>
+              <div class="kpi-value" id="dfVal">—</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <svg id="distSvg" viewBox="0 0 640 240" role="img" aria-label="Distribution curve showing p-value and critical region"></svg>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <span style="font-size:0.85rem;color:var(--text-muted);">Blue shaded area = p-value &middot; Red dashed line = critical boundary</span>
+            <button class="btn" id="copyConclusionBtn" type="button">Copy Exam Conclusion</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>5-Step Worked Solution</h2>
+          <div id="stepsContainer" class="steps-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section card">
+      <h2>How to Interpret Hypothesis Tests &amp; P-Values</h2>
+      <div class="faq-item">
+        <h3>1. When should I use a Z-test vs. a t-test?</h3>
+        <p>Use a <strong>1-sample Z-test</strong> when the true population standard deviation (&sigma;) is known. In real-world problems and most intro statistics exams, &sigma; is unknown and you are given the sample standard deviation (s), so use a <strong>1-sample t-test</strong>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>2. What does the p-value actually mean?</h3>
+        <p>The p-value is the probability of observing a sample statistic at least as extreme as yours, assuming the null hypothesis (H<sub>0</sub>) is true. A small p-value (p &le; &alpha;) provides evidence against H<sub>0</sub>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>3. Why does this 2-sample t-test use Welch's degrees of freedom?</h3>
+        <p>Welch's unpooled t-test does not assume the two populations have equal variances, making it safer and more accurate in practice than the pooled-variance t-test.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
+      <span><a href="/">All Calculators</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/stats-math.js"></script>
+  <script>
+    const state = {
+      test: 'z1',
+      mode: 'summary',
+      z1: { mu0: 75, xbar: 78.4, sigma: 10, n: 36, raw: '76, 80, 79, 82, 74, 81, 77, 78' },
+      t1: { mu0: 12, xbar: 11.72, s: 0.45, n: 20, raw: '11.5, 11.9, 11.4, 12.1, 11.6, 11.8, 11.3, 12.0, 11.7, 11.9' },
+      p1: { p0: 0.50, x: 64, n: 100 },
+      t2: { xbar1: 84.2, s1: 6.1, n1: 28, xbar2: 79.8, s2: 7.4, n2: 30, raw1: '85, 82, 88, 79, 90, 84, 81, 86', raw2: '78, 81, 75, 83, 79, 80, 77, 85' }
+    };
+
+    let lastConclusion = '';
+
+    function renderInputs() {
+      const wrap = document.getElementById('inputsContainer');
+      const modeWrap = document.getElementById('dataModeWrap');
+      modeWrap.style.display = state.test === 'p1' ? 'none' : 'block';
+
+      if (state.test === 'z1') {
+        const d = state.z1;
+        wrap.innerHTML = `
+          <div class="field"><label>Null Mean (&mu;<sub>0</sub>)</label><input type="number" step="any" data-k="mu0" value="${d.mu0}"></div>
+          ${state.mode === 'summary' ? `
+            <div class="row-2">
+              <div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
+              <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
+            </div>
+          ` : `
+            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>
+          `}
+          <div class="field"><label>Known Population SD (&sigma;)</label><input type="number" step="any" min="0.0001" data-k="sigma" value="${d.sigma}"></div>
+        `;
+      } else if (state.test === 't1') {
+        const d = state.t1;
+        wrap.innerHTML = `
+          <div class="field"><label>Null Mean (&mu;<sub>0</sub>)</label><input type="number" step="any" data-k="mu0" value="${d.mu0}"></div>
+          ${state.mode === 'summary' ? `
+            <div class="row-2">
+              <div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
+              <div class="field"><label>Sample SD (s)</label><input type="number" step="any" min="0.0001" data-k="s" value="${d.s}"></div>
+            </div>
+            <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
+          ` : `
+            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>
+          `}
+        `;
+      } else if (state.test === 'p1') {
+        const d = state.p1;
+        wrap.innerHTML = `
+          <div class="field"><label>Null Proportion (p<sub>0</sub>, between 0 and 1)</label><input type="number" step="0.01" min="0.01" max="0.99" data-k="p0" value="${d.p0}"></div>
+          <div class="row-2">
+            <div class="field"><label>Successes (x)</label><input type="number" step="1" min="0" data-k="x" value="${d.x}"></div>
+            <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
+          </div>
+        `;
+      } else {
+        const d = state.t2;
+        wrap.innerHTML = state.mode === 'summary' ? `
+          <div class="row-2">
+            <div class="field"><label>Group 1 Mean (x&#772;<sub>1</sub>)</label><input type="number" step="any" data-k="xbar1" value="${d.xbar1}"></div>
+            <div class="field"><label>Group 2 Mean (x&#772;<sub>2</sub>)</label><input type="number" step="any" data-k="xbar2" value="${d.xbar2}"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Group 1 SD (s<sub>1</sub>)</label><input type="number" step="any" min="0.0001" data-k="s1" value="${d.s1}"></div>
+            <div class="field"><label>Group 2 SD (s<sub>2</sub>)</label><input type="number" step="any" min="0.0001" data-k="s2" value="${d.s2}"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label>Group 1 Size (n<sub>1</sub>)</label><input type="number" step="1" min="2" data-k="n1" value="${d.n1}"></div>
+            <div class="field"><label>Group 2 Size (n<sub>2</sub>)</label><input type="number" step="1" min="2" data-k="n2" value="${d.n2}"></div>
+          </div>
+        ` : `
+          <div class="field"><label>Group 1 Raw Data</label><textarea rows="2" data-k="raw1">${d.raw1}</textarea></div>
+          <div class="field"><label>Group 2 Raw Data</label><textarea rows="2" data-k="raw2">${d.raw2}</textarea></div>
+        `;
+      }
+
+      wrap.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', () => {
+          const k = el.dataset.k;
+          state[state.test][k] = el.tagName === 'TEXTAREA' ? el.value : parseFloat(el.value);
+          calculate();
+        });
+      });
+    }
+
+    function drawCurve(stat, df, tail, alpha, isT) {
+      const svg = document.getElementById('distSvg');
+      const W = 640, H = 240, padL = 30, padR = 30, padT = 20, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxX = Math.max(4, Math.min(8, Math.abs(stat) + 1.2));
+      const minX = -maxX;
+      const pdf = x => isT ? tPdf(x, df) : normalPdf(x);
+      const peak = pdf(0);
+
+      const toX = x => padL + ((x - minX) / (maxX - minX)) * plotW;
+      const toY = y => padT + plotH - (y / peak) * (plotH * 0.9);
+      const baseY = padT + plotH;
+
+      let curvePath = '';
+      const steps = 180;
+      for (let i = 0; i <= steps; i++) {
+        const x = minX + (i / steps) * (maxX - minX);
+        const px = toX(x), py = toY(pdf(x));
+        curvePath += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      }
+
+      function shadeRange(a, b) {
+        if (a >= b) return '';
+        let d = `M ${toX(a)} ${baseY}`;
+        const n = 60;
+        for (let i = 0; i <= n; i++) {
+          const x = a + (i / n) * (b - a);
+          d += ` L ${toX(x)} ${toY(pdf(x))}`;
+        }
+        d += ` L ${toX(b)} ${baseY} Z`;
+        return `<path d="${d}" fill="rgba(29,78,216,0.28)" />`;
+      }
+
+      let shadeHtml = '';
+      if (tail === 'left') shadeHtml = shadeRange(minX, Math.min(maxX, stat));
+      else if (tail === 'right') shadeHtml = shadeRange(Math.max(minX, stat), maxX);
+      else {
+        const absS = Math.abs(stat);
+        shadeHtml = shadeRange(minX, -absS) + shadeRange(absS, maxX);
+      }
+
+      let crits = [];
+      const inv = p => isT ? tInv(p, df) : normalInv(p);
+      if (tail === 'left') crits = [inv(alpha)];
+      else if (tail === 'right') crits = [inv(1 - alpha)];
+      else crits = [inv(alpha / 2), inv(1 - alpha / 2)];
+
+      const critLines = crits.map(c => {
+        if (c < minX || c > maxX) return '';
+        const cx = toX(c);
+        return `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${baseY}" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" />
+                <text x="${cx}" y="${padT + 12}" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">${fmt(c, 2)}</text>`;
+      }).join('');
+
+      const clampedStat = Math.max(minX, Math.min(maxX, stat));
+      const sx = toX(clampedStat);
+
+      let ticks = '';
+      for (let t = Math.ceil(minX); t <= Math.floor(maxX); t++) {
+        const tx = toX(t);
+        ticks += `<line x1="${tx}" y1="${baseY}" x2="${tx}" y2="${baseY + 5}" stroke="#94a3b8" />
+                  <text x="${tx}" y="${baseY + 18}" text-anchor="middle" font-size="11" fill="#475569">${t}</text>`;
+      }
+
+      svg.innerHTML = `
+        ${shadeHtml}
+        <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5" />
+        ${ticks}
+        <path d="${curvePath}" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+        ${critLines}
+        <line x1="${sx}" y1="${padT + 18}" x2="${sx}" y2="${baseY}" stroke="#0f172a" stroke-width="2" />
+        <circle cx="${sx}" cy="${toY(pdf(clampedStat))}" r="4.5" fill="#0f172a" />
+        <text x="${sx}" y="${baseY - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${isT ? 't' : 'z'} = ${fmt(stat, 3)}</text>
+      `;
+    }
+
+    function calculate() {
+      const tail = document.getElementById('tailSelect').value;
+      const alpha = parseFloat(document.getElementById('alphaInput').value);
+      let stat = NaN, pval = NaN, df = null, isT = false;
+      let h0 = '', ha = '', paramsText = '', formulaHtml = '', probText = '';
+
+      const sym = tail === 'two' ? '&ne;' : tail === 'left' ? '&lt;' : '&gt;';
+      const plainSym = tail === 'two' ? 'not equal to' : tail === 'left' ? 'less than' : 'greater than';
+
+      if (state.test === 'z1') {
+        const d = state.z1;
+        let xbar = d.xbar, n = d.n;
+        if (state.mode === 'raw') {
+          const parsed = parseRawData(d.raw);
+          if (!parsed) return showError('Enter at least 2 valid numbers in raw data.');
+          xbar = parsed.mean; n = parsed.n;
+        }
+        if (!(d.sigma > 0) || !(n >= 2)) return showError('Check that sigma > 0 and n >= 2.');
+        const se = d.sigma / Math.sqrt(n);
+        stat = (xbar - d.mu0) / se;
+        pval = tail === 'left' ? normalCdf(stat) : tail === 'right' ? 1 - normalCdf(stat) : 2 * (1 - normalCdf(Math.abs(stat)));
+        h0 = `H<sub>0</sub>: &mu; = ${d.mu0}`;
+        ha = `H<sub>a</sub>: &mu; ${sym} ${d.mu0}`;
+        paramsText = `x&#772; = ${fmt(xbar, 4)}, &sigma; = ${d.sigma}, n = ${n}, &alpha; = ${alpha}`;
+        formulaHtml = `z = (x&#772; - &mu;<sub>0</sub>) / (&sigma; / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / (${d.sigma} / &radic;${n}) = (${fmt(xbar - d.mu0, 4)}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        probText = tail === 'two' ? `p = 2 &middot; P(Z &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(Z ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
+      } else if (state.test === 't1') {
+        isT = true;
+        const d = state.t1;
+        let xbar = d.xbar, s = d.s, n = d.n;
+        if (state.mode === 'raw') {
+          const parsed = parseRawData(d.raw);
+          if (!parsed) return showError('Enter at least 2 valid numbers in raw data.');
+          xbar = parsed.mean; s = parsed.sd; n = parsed.n;
+        }
+        if (!(s > 0) || !(n >= 2)) return showError('Check that s > 0 and n >= 2.');
+        df = n - 1;
+        const se = s / Math.sqrt(n);
+        stat = (xbar - d.mu0) / se;
+        pval = tail === 'left' ? tCdf(stat, df) : tail === 'right' ? 1 - tCdf(stat, df) : 2 * (1 - tCdf(Math.abs(stat), df));
+        h0 = `H<sub>0</sub>: &mu; = ${d.mu0}`;
+        ha = `H<sub>a</sub>: &mu; ${sym} ${d.mu0}`;
+        paramsText = `x&#772; = ${fmt(xbar, 4)}, s = ${fmt(s, 4)}, n = ${n}, df = n - 1 = ${df}, &alpha; = ${alpha}`;
+        formulaHtml = `t = (x&#772; - &mu;<sub>0</sub>) / (s / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / (${fmt(s, 4)} / &radic;${n}) = (${fmt(xbar - d.mu0, 4)}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        probText = tail === 'two' ? `p = 2 &middot; P(T<sub>${df}</sub> &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(T<sub>${df}</sub> ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
+      } else if (state.test === 'p1') {
+        const d = state.p1;
+        if (!(d.p0 > 0 && d.p0 < 1) || !(d.n >= 2) || d.x < 0 || d.x > d.n) return showError('Check that 0 < p0 < 1 and 0 <= x <= n.');
+        const phat = d.x / d.n;
+        const se = Math.sqrt((d.p0 * (1 - d.p0)) / d.n);
+        stat = (phat - d.p0) / se;
+        pval = tail === 'left' ? normalCdf(stat) : tail === 'right' ? 1 - normalCdf(stat) : 2 * (1 - normalCdf(Math.abs(stat)));
+        h0 = `H<sub>0</sub>: p = ${d.p0}`;
+        ha = `H<sub>a</sub>: p ${sym} ${d.p0}`;
+        paramsText = `p&#770; = ${d.x}/${d.n} = ${fmt(phat, 4)}, p<sub>0</sub> = ${d.p0}, n = ${d.n}, &alpha; = ${alpha}`;
+        formulaHtml = `z = (p&#770; - p<sub>0</sub>) / &radic;(p<sub>0</sub>(1 - p<sub>0</sub>)/n) = (${fmt(phat, 4)} - ${d.p0}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        probText = tail === 'two' ? `p = 2 &middot; P(Z &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(Z ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
+      } else {
+        isT = true;
+        const d = state.t2;
+        let m1 = d.xbar1, s1 = d.s1, n1 = d.n1, m2 = d.xbar2, s2 = d.s2, n2 = d.n2;
+        if (state.mode === 'raw') {
+          const p1 = parseRawData(d.raw1), p2 = parseRawData(d.raw2);
+          if (!p1 || !p2) return showError('Enter at least 2 numbers in both raw data lists.');
+          m1 = p1.mean; s1 = p1.sd; n1 = p1.n;
+          m2 = p2.mean; s2 = p2.sd; n2 = p2.n;
+        }
+        if (!(s1 > 0 && s2 > 0 && n1 >= 2 && n2 >= 2)) return showError('Check that s1, s2 > 0 and n1, n2 >= 2.');
+        const v1 = (s1 * s1) / n1, v2 = (s2 * s2) / n2;
+        const se = Math.sqrt(v1 + v2);
+        stat = (m1 - m2) / se;
+        df = ((v1 + v2) ** 2) / ((v1 * v1) / (n1 - 1) + (v2 * v2) / (n2 - 1));
+        pval = tail === 'left' ? tCdf(stat, df) : tail === 'right' ? 1 - tCdf(stat, df) : 2 * (1 - tCdf(Math.abs(stat), df));
+        h0 = `H<sub>0</sub>: &mu;<sub>1</sub> - &mu;<sub>2</sub> = 0`;
+        ha = `H<sub>a</sub>: &mu;<sub>1</sub> - &mu;<sub>2</sub> ${sym} 0`;
+        paramsText = `x&#772;<sub>1</sub> = ${fmt(m1, 3)}, s<sub>1</sub> = ${fmt(s1, 3)}, n<sub>1</sub> = ${n1} | x&#772;<sub>2</sub> = ${fmt(m2, 3)}, s<sub>2</sub> = ${fmt(s2, 3)}, n<sub>2</sub> = ${n2} | Welch df = ${fmt(df, 2)}`;
+        formulaHtml = `t = (x&#772;<sub>1</sub> - x&#772;<sub>2</sub>) / &radic;(s<sub>1</sub>&sup2;/n<sub>1</sub> + s<sub>2</sub>&sup2;/n<sub>2</sub>) = (${fmt(m1, 3)} - ${fmt(m2, 3)}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        probText = tail === 'two' ? `p = 2 &middot; P(T<sub>${fmt(df, 1)}</sub> &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(T<sub>${fmt(df, 1)}</sub> ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
+      }
+
+      const reject = pval <= alpha;
+      const inv = p => isT ? tInv(p, df) : normalInv(p);
+      const critStr = tail === 'two'
+        ? `&plusmn;${fmt(inv(1 - alpha / 2), 3)}`
+        : fmt(tail === 'left' ? inv(alpha) : inv(1 - alpha), 3);
+
+      document.getElementById('statLabel').textContent = isT ? 't-Statistic' : 'z-Statistic';
+      document.getElementById('statVal').textContent = fmt(stat, 4);
+      document.getElementById('pVal').textContent = pval < 0.0001 ? '< 0.0001' : fmt(pval, 4);
+      document.getElementById('critVal').innerHTML = critStr;
+      document.getElementById('dfVal').textContent = df === null ? 'N/A (Normal)' : fmt(df, 2);
+
+      const banner = document.getElementById('verdictBanner');
+      banner.className = `verdict ${reject ? 'reject' : 'fail'}`;
+      banner.textContent = reject
+        ? `Reject H₀ (p = ${fmt(pval, 4)} ≤ α = ${alpha})`
+        : `Fail to Reject H₀ (p = ${fmt(pval, 4)} > α = ${alpha})`;
+
+      const paramWord = state.test === 'p1' ? 'population proportion' : state.test === 't2' ? 'difference between the two population means' : 'population mean';
+      const nullTarget = state.test === 'p1' ? state.p1.p0 : state.test === 't2' ? '0' : state[state.test].mu0;
+      lastConclusion = `At the α = ${alpha} significance level, since the p-value (${fmt(pval, 4)}) is ${reject ? 'less than or equal to' : 'greater than'} α, we ${reject ? 'reject' : 'fail to reject'} the null hypothesis. There is ${reject ? 'sufficient' : 'insufficient'} statistical evidence to conclude that the ${paramWord} is ${plainSym} ${nullTarget}.`;
+
+      document.getElementById('stepsContainer').innerHTML = `
+        <div class="step-item"><div class="step-title">Step 1: State the Hypotheses</div><div>${h0} &nbsp;&nbsp;|&nbsp;&nbsp; ${ha}</div></div>
+        <div class="step-item"><div class="step-title">Step 2: Identify Sample Statistics &amp; Significance</div><div>${paramsText}</div></div>
+        <div class="step-item"><div class="step-title">Step 3: Compute the Test Statistic</div><div class="math-block">${formulaHtml}</div></div>
+        <div class="step-item"><div class="step-title">Step 4: Find the p-Value &amp; Compare to &alpha;</div><div class="math-block">${probText}</div><div>Since ${fmt(pval, 4)} ${reject ? '&le;' : '&gt;'} ${alpha}, we <strong>${reject ? 'reject' : 'fail to reject'} H<sub>0</sub></strong>.</div></div>
+        <div class="step-item"><div class="step-title">Step 5: Plain-English Exam Conclusion</div><div>${lastConclusion}</div></div>
+      `;
+
+      drawCurve(stat, df, tail, alpha, isT);
+    }
+
+    function showError(msg) {
+      const banner = document.getElementById('verdictBanner');
+      banner.className = 'verdict info';
+      banner.textContent = msg;
+    }
+
+    document.querySelectorAll('.tabs [data-test]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs [data-test]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.test = btn.dataset.test;
+        renderInputs();
+        calculate();
+      });
+    });
+
+    document.getElementById('modeSummaryBtn').addEventListener('click', () => {
+      state.mode = 'summary';
+      document.getElementById('modeSummaryBtn').classList.add('active');
+      document.getElementById('modeRawBtn').classList.remove('active');
+      renderInputs();
+      calculate();
+    });
+
+    document.getElementById('modeRawBtn').addEventListener('click', () => {
+      state.mode = 'raw';
+      document.getElementById('modeRawBtn').classList.add('active');
+      document.getElementById('modeSummaryBtn').classList.remove('active');
+      renderInputs();
+      calculate();
+    });
+
+    document.getElementById('tailSelect').addEventListener('change', calculate);
+    document.getElementById('alphaInput').addEventListener('change', calculate);
+
+    document.getElementById('presetSelect').addEventListener('change', e => {
+      const v = e.target.value;
+      if (!v) return;
+      state.test = v;
+      state.mode = 'summary';
+      document.querySelectorAll('.tabs [data-test]').forEach(b => b.classList.toggle('active', b.dataset.test === v));
+      document.getElementById('modeSummaryBtn').classList.add('active');
+      document.getElementById('modeRawBtn').classList.remove('active');
+      if (v === 't1') document.getElementById('tailSelect').value = 'left';
+      else if (v === 'p1') document.getElementById('tailSelect').value = 'right';
+      else document.getElementById('tailSelect').value = 'two';
+      renderInputs();
+      calculate();
+      e.target.value = '';
+    });
+
+    document.getElementById('copyConclusionBtn').addEventListener('click', async () => {
+      if (!lastConclusion) return;
+      await navigator.clipboard.writeText(lastConclusion);
+      const btn = document.getElementById('copyConclusionBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Exam Conclusion'; }, 1500);
+    });
+
+    renderInputs();
+    calculate();
+  </script>
+</body>
+</html>

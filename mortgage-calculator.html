@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>True Mortgage, PMI &amp; Extra Payment Calculator (Step-by-Step)</title>
+  <meta name="description" content="Calculate your real monthly mortgage payment with P&amp;I, property taxes, insurance, and automatic PMI drop-off. Compare extra monthly payments side by side." />
+  <link rel="canonical" href="https://calculators.andrewkennon.com/mortgage-calculator" />
+  <meta property="og:title" content="True Mortgage, PMI &amp; Extra Payment Calculator" />
+  <meta property="og:description" content="See how extra monthly payments save thousands in interest and when PMI drops off at 78% LTV." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calculators.andrewkennon.com/mortgage-calculator" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "True Mortgage, PMI & Extra Payment Calculator",
+    "url": "https://calculators.andrewkennon.com/mortgage-calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/hypothesis-test-calculator">Hypothesis Test</a>
+        <a href="/confidence-interval-calculator">Confidence Interval</a>
+        <a class="active" href="/mortgage-calculator">Mortgage &amp; PMI</a>
+        <a href="/loan-payoff-calculator">Loan Payoff</a>
+        <a href="/compound-interest-calculator">Compound Interest</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>True Mortgage, PMI &amp; Extra Payment Calculator</h1>
+      <p>No lead-gen pop-ups or hidden assumptions. See your full monthly payment (P&amp;I, tax, insurance, PMI) and compare how extra monthly principal payments shave years off your loan.</p>
+    </section>
+
+    <section class="calc-grid">
+      <div class="card">
+        <h2>Loan Details</h2>
+        <div class="field"><label for="homePrice">Home Price ($)</label><input id="homePrice" type="number" step="1000" value="375000"></div>
+        <div class="row-2">
+          <div class="field"><label for="downPct">Down Payment (%)</label><input id="downPct" type="number" step="0.5" min="0" max="90" value="10"></div>
+          <div class="field"><label for="rate">Interest Rate (%)</label><input id="rate" type="number" step="0.05" min="0.1" value="6.35"></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="termYears">Loan Term</label>
+            <select id="termYears">
+              <option value="30" selected>30 Years</option>
+              <option value="20">20 Years</option>
+              <option value="15">15 Years</option>
+            </select>
+          </div>
+          <div class="field"><label for="pmiRate">Annual PMI (% if &lt; 20% down)</label><input id="pmiRate" type="number" step="0.05" min="0" value="0.55"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="taxYear">Property Tax ($/yr)</label><input id="taxYear" type="number" step="100" min="0" value="4200"></div>
+          <div class="field"><label for="insYear">Home Insurance ($/yr)</label><input id="insYear" type="number" step="100" min="0" value="2400"></div>
+        </div>
+        <div class="field"><label for="extraMo">Extra Monthly Principal ($/mo)</label><input id="extraMo" type="number" step="25" min="0" value="200"></div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div id="mortBanner" class="verdict info">Calculating mortgage scenarios...</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-label">Total Monthly (Start)</div><div class="kpi-value" id="mTotal">—</div></div>
+            <div class="kpi"><div class="kpi-label">Principal &amp; Interest</div><div class="kpi-value" id="mPI">—</div></div>
+            <div class="kpi"><div class="kpi-label">Interest Saved</div><div class="kpi-value" id="mSaved">—</div></div>
+            <div class="kpi"><div class="kpi-label">Time Shaved Off</div><div class="kpi-value" id="mTime">—</div></div>
+          </div>
+
+          <div class="chart-box">
+            <svg id="mortSvg" viewBox="0 0 640 220" role="img" aria-label="Mortgage balance over time with and without extra payments"></svg>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Scenario</th><th>Monthly P&amp;I</th><th>Payoff Time</th><th>Total Interest</th><th>PMI Drop-Off</th></tr>
+              </thead>
+              <tbody id="mortTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Step-by-Step Mortgage Formula</h2>
+          <div id="mortSteps" class="steps-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section card">
+      <h2>How PMI &amp; Extra Principal Payments Work</h2>
+      <div class="faq-item">
+        <h3>When does PMI automatically fall off?</h3>
+        <p>Under the federal Homeowners Protection Act, Private Mortgage Insurance (PMI) on conventional loans automatically terminates once your scheduled principal balance reaches <strong>78%</strong> of the original home value (and you can request removal at 80%).</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do extra payments early in the loan save so much?</h3>
+        <p>Every extra dollar toward principal permanently reduces the balance on which future monthly interest compounds—cutting years off the back end of a 30-year amortization schedule.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
+      <span><a href="/">All Calculators</a></span>
+    </div>
+  </footer>
+
+  <script src="/assets/stats-math.js"></script>
+  <script>
+    function simMortgage(principal, homePrice, annualRate, years, extra, pmiRate) {
+      const r = annualRate / 100 / 12;
+      const n = years * 12;
+      const pi = r === 0 ? principal / n : principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      let bal = principal, totalInt = 0, months = 0, pmiDropMonth = null;
+      const balances = [bal];
+      const ltv78 = homePrice * 0.78;
+
+      while (bal > 0.01 && months < n + 1) {
+        months++;
+        const interest = bal * r;
+        let pay = pi + extra;
+        if (pay > bal + interest) pay = bal + interest;
+        const prinPaid = pay - interest;
+        bal = Math.max(0, bal - prinPaid);
+        totalInt += interest;
+        if (pmiDropMonth === null && bal <= ltv78) pmiDropMonth = months;
+        if (months % 12 === 0 || bal === 0) balances.push(bal);
+      }
+      return { pi, totalInt, months, pmiDropMonth, balances };
+    }
+
+    function drawMortChart(bBase, bExtra, years) {
+      const svg = document.getElementById('mortSvg');
+      const W = 640, H = 220, padL = 55, padR = 20, padT = 18, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxBal = Math.max(bBase[0], 1);
+      const maxIdx = Math.max(bBase.length - 1, 1);
+      const toX = i => padL + (i / maxIdx) * plotW;
+      const toY = v => padT + plotH - (v / maxBal) * plotH;
+
+      const pathFor = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${toX(i)} ${toY(v)}`).join(' ');
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" />
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#94a3b8" />
+        <path d="${pathFor(bBase)}" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,4" />
+        <path d="${pathFor(bExtra)}" fill="none" stroke="#1d4ed8" stroke-width="3" />
+        <text x="${padL + 8}" y="${padT + 14}" font-size="11" fill="#1d4ed8" font-weight="700">Blue: With Extra Payment</text>
+        <text x="${padL + 175}" y="${padT + 14}" font-size="11" fill="#64748b" font-weight="600">Dashed: Standard Schedule</text>
+        <text x="${padL}" y="${H - 8}" font-size="11" fill="#475569">Year 0</text>
+        <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" fill="#475569">Year ${years}</text>
+      `;
+    }
+
+    function updateMortgage() {
+      const homePrice = +document.getElementById('homePrice').value || 0;
+      const downPct = +document.getElementById('downPct').value || 0;
+      const rate = +document.getElementById('rate').value || 0;
+      const years = +document.getElementById('termYears').value || 30;
+      const pmiRate = +document.getElementById('pmiRate').value || 0;
+      const taxMo = (+document.getElementById('taxYear').value || 0) / 12;
+      const insMo = (+document.getElementById('insYear').value || 0) / 12;
+      const extra = +document.getElementById('extraMo').value || 0;
+
+      const downAmt = homePrice * (downPct / 100);
+      const principal = Math.max(0, homePrice - downAmt);
+      const hasPmi = downPct < 20 && pmiRate > 0;
+      const pmiMo = hasPmi ? (principal * (pmiRate / 100)) / 12 : 0;
+
+      const base = simMortgage(principal, homePrice, rate, years, 0, pmiRate);
+      const fast = simMortgage(principal, homePrice, rate, years, extra, pmiRate);
+
+      const saved = Math.max(0, base.totalInt - fast.totalInt);
+      const monthsSaved = Math.max(0, base.months - fast.months);
+      const startTotal = base.pi + taxMo + insMo + pmiMo;
+
+      document.getElementById('mTotal').textContent = fmtMoney(startTotal);
+      document.getElementById('mPI').textContent = fmtMoney(base.pi);
+      document.getElementById('mSaved').textContent = fmtMoney(saved);
+      document.getElementById('mTime').textContent = `${Math.floor(monthsSaved / 12)}y ${monthsSaved % 12}m`;
+
+      document.getElementById('mortBanner').textContent = extra > 0
+        ? `Adding ${fmtMoney(extra)}/mo saves ${fmtMoney(saved)} in interest and pays off your home ${Math.floor(monthsSaved / 12)} yrs ${monthsSaved % 12} mos early.`
+        : `Loan amount: ${fmtMoney(principal)} (${fmt(100 - downPct, 1)}% LTV). Add an extra monthly payment to see interest savings.`;
+
+      const fmtTerm = m => `${Math.floor(m / 12)}y ${m % 12}m`;
+      const pmiLabel = s => !hasPmi ? 'None (≥20% down)' : `Month ${s.pmiDropMonth} (${fmtTerm(s.pmiDropMonth)})`;
+
+      document.getElementById('mortTable').innerHTML = `
+        <tr><td>Standard (${years}-yr)</td><td>${fmtMoney2(base.pi)}</td><td>${fmtTerm(base.months)}</td><td>${fmtMoney(base.totalInt)}</td><td>${pmiLabel(base)}</td></tr>
+        <tr><td><strong>+${fmtMoney(extra)}/mo Extra</strong></td><td><strong>${fmtMoney2(base.pi + extra)}</strong></td><td><strong>${fmtTerm(fast.months)}</strong></td><td><strong>${fmtMoney(fast.totalInt)}</strong></td><td><strong>${pmiLabel(fast)}</strong></td></tr>
+      `;
+
+      const r = rate / 100 / 12;
+      const n = years * 12;
+      document.getElementById('mortSteps').innerHTML = `
+        <div class="step-item"><div class="step-title">Step 1: Determine Loan Principal (P)</div><div>Home Price (${fmtMoney(homePrice)}) &minus; Down Payment (${fmt(downPct, 1)}% = ${fmtMoney(downAmt)}) = <strong>${fmtMoney(principal)}</strong>.</div></div>
+        <div class="step-item"><div class="step-title">Step 2: Monthly Rate (r) &amp; Total Months (n)</div><div class="math-block">r = ${rate}% / 12 = ${fmt(r, 6)} &nbsp;|&nbsp; n = ${years} &times; 12 = ${n} months</div></div>
+        <div class="step-item"><div class="step-title">Step 3: Compute Monthly Principal &amp; Interest (M)</div><div class="math-block">M = P &middot; [r(1 + r)<sup>n</sup>] / [(1 + r)<sup>n</sup> - 1] = <strong>${fmtMoney2(base.pi)}</strong></div></div>
+        <div class="step-item"><div class="step-title">Step 4: Add Escrow &amp; PMI</div><div>Tax (${fmtMoney2(taxMo)}/mo) + Insurance (${fmtMoney2(insMo)}/mo) + PMI (${fmtMoney2(pmiMo)}/mo) + P&amp;I (${fmtMoney2(base.pi)}) = <strong>${fmtMoney2(startTotal)}/mo</strong>.</div></div>
+      `;
+
+      drawMortChart(base.balances, fast.balances, years);
+    }
+
+    document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', updateMortgage));
+    updateMortgage();
+  </script>
+</body>
+</html>
