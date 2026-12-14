@@ -24,24 +24,25 @@
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="/">
-        <span class="brand-badge">AK</span>
-        <span>Step-by-Step Calculators</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/hypothesis-test-calculator">Hypothesis Test</a>
-        <a href="/confidence-interval-calculator">Confidence Interval</a>
-        <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
-        <a href="/loan-payoff-calculator">Loan Payoff</a>
-        <a href="/compound-interest-calculator">Compound Interest</a>
-      </nav>
+      <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/hypothesis-test-calculator">Hypothesis Test</a>
+          <a href="/confidence-interval-calculator">Confidence Interval</a>
+          <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
+          <a href="/loan-payoff-calculator">Loan Payoff</a>
+          <a href="/compound-interest-calculator">Compound Interest</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
+      <div class="hero-pill">Zero Ads &middot; Live Visuals &middot; Worked Solutions</div>
       <h1>Statistics &amp; Finance Calculators That Show Every Step</h1>
-      <p>Built by a math and statistics professor to replace ad-cluttered, black-box calculators. Pick a tool below to get instant answers, live visual graphs, and clean step-by-step worked solutions.</p>
+      <p>Built by a math and statistics professor to replace ad-cluttered, black-box calculators. Pick a tool below for instant interactive graphs and clean step-by-step worked solutions.</p>
     </section>
 
     <section aria-label="Statistics Calculators">
@@ -53,7 +54,7 @@
             <h3>Hypothesis Test &amp; P-Value Visualizer</h3>
             <p>Run 1-sample Z, 1-sample t, 1-proportion Z, and Welch's 2-sample t-tests using summary stats or raw data. Includes a live shaded distribution curve, 5-step worked solution, and exam-ready conclusion.</p>
           </div>
-          <a class="btn btn-primary" href="/hypothesis-test-calculator">Open Hypothesis Test Tool</a>
+          <a class="btn btn-primary" href="/hypothesis-test-calculator">Open Hypothesis Test Tool &rarr;</a>
         </article>
 
         <article class="card hub-card">
@@ -62,7 +63,7 @@
             <h3>Confidence Interval &amp; Sample Size Calculator</h3>
             <p>Calculate Z, t, and proportion confidence intervals or solve for the minimum required sample size (n) given your margin of error—complete with a visual interval bar and step-by-step math.</p>
           </div>
-          <a class="btn btn-primary" href="/confidence-interval-calculator">Open CI &amp; Sample Size Tool</a>
+          <a class="btn btn-primary" href="/confidence-interval-calculator">Open CI &amp; Sample Size Tool &rarr;</a>
         </article>
       </div>
     </section>
@@ -76,7 +77,7 @@
             <h3>True Mortgage, PMI &amp; Extra Payment Calculator</h3>
             <p>See your real monthly payment including principal, interest, property tax, insurance, and PMI drop-off. Compare standard vs. extra monthly payments side by side with exact interest saved.</p>
           </div>
-          <a class="btn btn-primary" href="/mortgage-calculator">Open Mortgage Calculator</a>
+          <a class="btn btn-primary" href="/mortgage-calculator">Open Mortgage Calculator &rarr;</a>
         </article>
 
         <article class="card hub-card">
@@ -85,7 +86,7 @@
             <h3>Student Loan &amp; Debt Payoff Calculator</h3>
             <p>Find out how fast you can pay off student loans, auto loans, or credit cards. Compare your minimum payment against adding extra each month with a visual payoff timeline.</p>
           </div>
-          <a class="btn btn-primary" href="/loan-payoff-calculator">Open Loan Payoff Tool</a>
+          <a class="btn btn-primary" href="/loan-payoff-calculator">Open Loan Payoff Tool &rarr;</a>
         </article>
 
         <article class="card hub-card">
@@ -94,14 +95,14 @@
             <h3>Compound Interest &amp; Savings Growth Calculator</h3>
             <p>Model how an initial deposit and monthly contributions grow over time with daily, monthly, quarterly, or annual compounding—plus optional inflation adjustment.</p>
           </div>
-          <a class="btn btn-primary" href="/compound-interest-calculator">Open Compound Interest Tool</a>
+          <a class="btn btn-primary" href="/compound-interest-calculator">Open Compound Interest Tool &rarr;</a>
         </article>
       </div>
     </section>
 
     <section class="seo-section card">
       <h2>Why These Calculators Are Different</h2>
-      <p>Most online calculators either hide the formula completely or bury a tiny input box under pop-ups and banner ads. Every tool here runs instantaneously in your browser with zero tracking bloat, mobile-friendly controls, and clear, professor-grade step-by-step explanations so you can verify your homework or understand every dollar before making a financial decision.</p>
+      <p>Most online calculators either hide the formula completely or bury a tiny input box under pop-ups and banner ads. Every tool here runs instantaneously in your browser with zero tracking bloat, mobile-friendly sliders, dark mode, and professor-grade step-by-step explanations.</p>
     </section>
   </main>
 
@@ -111,5 +112,6 @@
       <span><a href="https://www.andrewkennon.com">andrewkennon.com</a></span>
     </div>
   </footer>
+  <script src="/assets/stats-math.js"></script>
 </body>
 </html>

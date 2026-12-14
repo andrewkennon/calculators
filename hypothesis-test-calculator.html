@@ -51,27 +51,31 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a class="active" href="/hypothesis-test-calculator">Hypothesis Test</a>
-        <a href="/confidence-interval-calculator">Confidence Interval</a>
-        <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
-        <a href="/loan-payoff-calculator">Loan Payoff</a>
-        <a href="/compound-interest-calculator">Compound Interest</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="active" href="/hypothesis-test-calculator">Hypothesis Test</a>
+          <a href="/confidence-interval-calculator">Confidence Interval</a>
+          <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
+          <a href="/loan-payoff-calculator">Loan Payoff</a>
+          <a href="/compound-interest-calculator">Compound Interest</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
+      <div class="hero-pill">Statistics &middot; Interactive Visualizer</div>
       <h1>Hypothesis Test &amp; P-Value Visualizer</h1>
       <p>Run 1-sample Z, 1-sample t, 1-proportion Z, and Welch's 2-sample t-tests with a live shaded distribution curve, 5-step worked solution, and plain-English conclusion.</p>
     </section>
 
     <section class="calc-grid">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.85rem;">
           <h2 style="margin:0;">Test Setup</h2>
-          <select id="presetSelect" aria-label="Load classroom example" style="width:auto;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:8px;font-size:0.82rem;">
+          <select id="presetSelect" aria-label="Load classroom example" style="width:auto;padding:0.4rem 0.6rem;border:1px solid var(--border-strong);border-radius:8px;font-size:0.82rem;background:var(--surface-alt);color:var(--text);">
             <option value="">Classroom Examples...</option>
             <option value="z1">1-Sample Z: Exam Mean</option>
             <option value="t1">1-Sample t: Coffee Fill Weight</option>
@@ -121,22 +125,10 @@
         <div class="card" style="margin-bottom:1.25rem;">
           <div id="verdictBanner" class="verdict info">Enter values to run the test.</div>
           <div class="kpi-row">
-            <div class="kpi">
-              <div class="kpi-label" id="statLabel">Test Statistic</div>
-              <div class="kpi-value" id="statVal">—</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">p-Value</div>
-              <div class="kpi-value" id="pVal">—</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">Critical Value(s)</div>
-              <div class="kpi-value" id="critVal">—</div>
-            </div>
-            <div class="kpi">
-              <div class="kpi-label">Degrees of Freedom</div>
-              <div class="kpi-value" id="dfVal">—</div>
-            </div>
+            <div class="kpi"><div class="kpi-label" id="statLabel">Test Statistic</div><div class="kpi-value" id="statVal">—</div></div>
+            <div class="kpi"><div class="kpi-label">p-Value</div><div class="kpi-value" id="pVal">—</div></div>
+            <div class="kpi"><div class="kpi-label">Critical Value(s)</div><div class="kpi-value" id="critVal">—</div></div>
+            <div class="kpi"><div class="kpi-label">Degrees of Freedom</div><div class="kpi-value" id="dfVal">—</div></div>
           </div>
 
           <div class="chart-box">
@@ -144,8 +136,8 @@
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-            <span style="font-size:0.85rem;color:var(--text-muted);">Blue shaded area = p-value &middot; Red dashed line = critical boundary</span>
-            <button class="btn" id="copyConclusionBtn" type="button">Copy Exam Conclusion</button>
+            <span style="font-size:0.84rem;color:var(--text-muted);">Blue shaded area = p-value &middot; Red dashed line = critical boundary</span>
+            <button class="btn btn-primary" id="copyConclusionBtn" type="button">Copy Exam Conclusion</button>
           </div>
         </div>
 
@@ -190,7 +182,6 @@
       p1: { p0: 0.50, x: 64, n: 100 },
       t2: { xbar1: 84.2, s1: 6.1, n1: 28, xbar2: 79.8, s2: 7.4, n2: 30, raw1: '85, 82, 88, 79, 90, 84, 81, 86', raw2: '78, 81, 75, 83, 79, 80, 77, 85' }
     };
-
     let lastConclusion = '';
 
     function renderInputs() {
@@ -206,12 +197,9 @@
             <div class="row-2">
               <div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
               <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
-            </div>
-          ` : `
-            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>
-          `}
-          <div class="field"><label>Known Population SD (&sigma;)</label><input type="number" step="any" min="0.0001" data-k="sigma" value="${d.sigma}"></div>
-        `;
+            </div>` : `
+            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>`}
+          <div class="field"><label>Known Population SD (&sigma;)</label><input type="number" step="any" min="0.0001" data-k="sigma" value="${d.sigma}"></div>`;
       } else if (state.test === 't1') {
         const d = state.t1;
         wrap.innerHTML = `
@@ -221,11 +209,8 @@
               <div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
               <div class="field"><label>Sample SD (s)</label><input type="number" step="any" min="0.0001" data-k="s" value="${d.s}"></div>
             </div>
-            <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
-          ` : `
-            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>
-          `}
-        `;
+            <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>` : `
+            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>`}`;
       } else if (state.test === 'p1') {
         const d = state.p1;
         wrap.innerHTML = `
@@ -233,8 +218,7 @@
           <div class="row-2">
             <div class="field"><label>Successes (x)</label><input type="number" step="1" min="0" data-k="x" value="${d.x}"></div>
             <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
-          </div>
-        `;
+          </div>`;
       } else {
         const d = state.t2;
         wrap.innerHTML = state.mode === 'summary' ? `
@@ -249,11 +233,9 @@
           <div class="row-2">
             <div class="field"><label>Group 1 Size (n<sub>1</sub>)</label><input type="number" step="1" min="2" data-k="n1" value="${d.n1}"></div>
             <div class="field"><label>Group 2 Size (n<sub>2</sub>)</label><input type="number" step="1" min="2" data-k="n2" value="${d.n2}"></div>
-          </div>
-        ` : `
+          </div>` : `
           <div class="field"><label>Group 1 Raw Data</label><textarea rows="2" data-k="raw1">${d.raw1}</textarea></div>
-          <div class="field"><label>Group 2 Raw Data</label><textarea rows="2" data-k="raw2">${d.raw2}</textarea></div>
-        `;
+          <div class="field"><label>Group 2 Raw Data</label><textarea rows="2" data-k="raw2">${d.raw2}</textarea></div>`;
       }
 
       wrap.querySelectorAll('input, textarea').forEach(el => {
@@ -273,71 +255,61 @@
       const minX = -maxX;
       const pdf = x => isT ? tPdf(x, df) : normalPdf(x);
       const peak = pdf(0);
-
       const toX = x => padL + ((x - minX) / (maxX - minX)) * plotW;
       const toY = y => padT + plotH - (y / peak) * (plotH * 0.9);
       const baseY = padT + plotH;
 
       let curvePath = '';
-      const steps = 180;
-      for (let i = 0; i <= steps; i++) {
-        const x = minX + (i / steps) * (maxX - minX);
-        const px = toX(x), py = toY(pdf(x));
-        curvePath += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+      for (let i = 0; i <= 180; i++) {
+        const x = minX + (i / 180) * (maxX - minX);
+        curvePath += (i === 0 ? `M ${toX(x)} ${toY(pdf(x))}` : ` L ${toX(x)} ${toY(pdf(x))}`);
       }
 
       function shadeRange(a, b) {
         if (a >= b) return '';
         let d = `M ${toX(a)} ${baseY}`;
-        const n = 60;
-        for (let i = 0; i <= n; i++) {
-          const x = a + (i / n) * (b - a);
+        for (let i = 0; i <= 60; i++) {
+          const x = a + (i / 60) * (b - a);
           d += ` L ${toX(x)} ${toY(pdf(x))}`;
         }
-        d += ` L ${toX(b)} ${baseY} Z`;
-        return `<path d="${d}" fill="rgba(29,78,216,0.28)" />`;
+        return d + ` L ${toX(b)} ${baseY} Z`;
       }
 
       let shadeHtml = '';
-      if (tail === 'left') shadeHtml = shadeRange(minX, Math.min(maxX, stat));
-      else if (tail === 'right') shadeHtml = shadeRange(Math.max(minX, stat), maxX);
+      if (tail === 'left') shadeHtml = `<path d="${shadeRange(minX, Math.min(maxX, stat))}" fill="rgba(37,99,235,0.32)" />`;
+      else if (tail === 'right') shadeHtml = `<path d="${shadeRange(Math.max(minX, stat), maxX)}" fill="rgba(37,99,235,0.32)" />`;
       else {
         const absS = Math.abs(stat);
-        shadeHtml = shadeRange(minX, -absS) + shadeRange(absS, maxX);
+        shadeHtml = `<path d="${shadeRange(minX, -absS)}" fill="rgba(37,99,235,0.32)" /><path d="${shadeRange(absS, maxX)}" fill="rgba(37,99,235,0.32)" />`;
       }
 
-      let crits = [];
       const inv = p => isT ? tInv(p, df) : normalInv(p);
-      if (tail === 'left') crits = [inv(alpha)];
-      else if (tail === 'right') crits = [inv(1 - alpha)];
-      else crits = [inv(alpha / 2), inv(1 - alpha / 2)];
-
+      const crits = tail === 'left' ? [inv(alpha)] : tail === 'right' ? [inv(1 - alpha)] : [inv(alpha / 2), inv(1 - alpha / 2)];
       const critLines = crits.map(c => {
         if (c < minX || c > maxX) return '';
         const cx = toX(c);
         return `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${baseY}" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" />
-                <text x="${cx}" y="${padT + 12}" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">${fmt(c, 2)}</text>`;
+                <text x="${cx}" y="${padT + 12}" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">${fmt(c, 2)}</text>`;
       }).join('');
 
       const clampedStat = Math.max(minX, Math.min(maxX, stat));
       const sx = toX(clampedStat);
-
       let ticks = '';
       for (let t = Math.ceil(minX); t <= Math.floor(maxX); t++) {
         const tx = toX(t);
         ticks += `<line x1="${tx}" y1="${baseY}" x2="${tx}" y2="${baseY + 5}" stroke="#94a3b8" />
-                  <text x="${tx}" y="${baseY + 18}" text-anchor="middle" font-size="11" fill="#475569">${t}</text>`;
+                  <text x="${tx}" y="${baseY + 18}" text-anchor="middle" font-size="11" fill="#64748b">${t}</text>`;
       }
 
       svg.innerHTML = `
         ${shadeHtml}
         <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5" />
         ${ticks}
-        <path d="${curvePath}" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+        <path d="${curvePath}" fill="none" stroke="#2563eb" stroke-width="2.75" />
         ${critLines}
-        <line x1="${sx}" y1="${padT + 18}" x2="${sx}" y2="${baseY}" stroke="#0f172a" stroke-width="2" />
-        <circle cx="${sx}" cy="${toY(pdf(clampedStat))}" r="4.5" fill="#0f172a" />
-        <text x="${sx}" y="${baseY - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">${isT ? 't' : 'z'} = ${fmt(stat, 3)}</text>
+        <line x1="${sx}" y1="${padT + 18}" x2="${sx}" y2="${baseY}" stroke="currentColor" stroke-width="2" />
+        <circle cx="${sx}" cy="${toY(pdf(clampedStat))}" r="5" fill="#2563eb" stroke="#fff" stroke-width="2" />
+        <text x="${sx}" y="${baseY - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${isT ? 't' : 'z'} = ${fmt(stat, 3)}</text>
       `;
     }
 
@@ -346,7 +318,6 @@
       const alpha = parseFloat(document.getElementById('alphaInput').value);
       let stat = NaN, pval = NaN, df = null, isT = false;
       let h0 = '', ha = '', paramsText = '', formulaHtml = '', probText = '';
-
       const sym = tail === 'two' ? '&ne;' : tail === 'left' ? '&lt;' : '&gt;';
       const plainSym = tail === 'two' ? 'not equal to' : tail === 'left' ? 'less than' : 'greater than';
 
@@ -365,7 +336,7 @@
         h0 = `H<sub>0</sub>: &mu; = ${d.mu0}`;
         ha = `H<sub>a</sub>: &mu; ${sym} ${d.mu0}`;
         paramsText = `x&#772; = ${fmt(xbar, 4)}, &sigma; = ${d.sigma}, n = ${n}, &alpha; = ${alpha}`;
-        formulaHtml = `z = (x&#772; - &mu;<sub>0</sub>) / (&sigma; / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / (${d.sigma} / &radic;${n}) = (${fmt(xbar - d.mu0, 4)}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        formulaHtml = `z = (x&#772; - &mu;<sub>0</sub>) / (&sigma; / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
         probText = tail === 'two' ? `p = 2 &middot; P(Z &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(Z ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
       } else if (state.test === 't1') {
         isT = true;
@@ -383,8 +354,8 @@
         pval = tail === 'left' ? tCdf(stat, df) : tail === 'right' ? 1 - tCdf(stat, df) : 2 * (1 - tCdf(Math.abs(stat), df));
         h0 = `H<sub>0</sub>: &mu; = ${d.mu0}`;
         ha = `H<sub>a</sub>: &mu; ${sym} ${d.mu0}`;
-        paramsText = `x&#772; = ${fmt(xbar, 4)}, s = ${fmt(s, 4)}, n = ${n}, df = n - 1 = ${df}, &alpha; = ${alpha}`;
-        formulaHtml = `t = (x&#772; - &mu;<sub>0</sub>) / (s / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / (${fmt(s, 4)} / &radic;${n}) = (${fmt(xbar - d.mu0, 4)}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        paramsText = `x&#772; = ${fmt(xbar, 4)}, s = ${fmt(s, 4)}, n = ${n}, df = ${df}, &alpha; = ${alpha}`;
+        formulaHtml = `t = (x&#772; - &mu;<sub>0</sub>) / (s / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
         probText = tail === 'two' ? `p = 2 &middot; P(T<sub>${df}</sub> &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(T<sub>${df}</sub> ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
       } else if (state.test === 'p1') {
         const d = state.p1;
@@ -405,12 +376,10 @@
         if (state.mode === 'raw') {
           const p1 = parseRawData(d.raw1), p2 = parseRawData(d.raw2);
           if (!p1 || !p2) return showError('Enter at least 2 numbers in both raw data lists.');
-          m1 = p1.mean; s1 = p1.sd; n1 = p1.n;
-          m2 = p2.mean; s2 = p2.sd; n2 = p2.n;
+          m1 = p1.mean; s1 = p1.sd; n1 = p1.n; m2 = p2.mean; s2 = p2.sd; n2 = p2.n;
         }
         if (!(s1 > 0 && s2 > 0 && n1 >= 2 && n2 >= 2)) return showError('Check that s1, s2 > 0 and n1, n2 >= 2.');
-        const v1 = (s1 * s1) / n1, v2 = (s2 * s2) / n2;
-        const se = Math.sqrt(v1 + v2);
+        const v1 = (s1 * s1) / n1, v2 = (s2 * s2) / n2, se = Math.sqrt(v1 + v2);
         stat = (m1 - m2) / se;
         df = ((v1 + v2) ** 2) / ((v1 * v1) / (n1 - 1) + (v2 * v2) / (n2 - 1));
         pval = tail === 'left' ? tCdf(stat, df) : tail === 'right' ? 1 - tCdf(stat, df) : 2 * (1 - tCdf(Math.abs(stat), df));
@@ -423,9 +392,7 @@
 
       const reject = pval <= alpha;
       const inv = p => isT ? tInv(p, df) : normalInv(p);
-      const critStr = tail === 'two'
-        ? `&plusmn;${fmt(inv(1 - alpha / 2), 3)}`
-        : fmt(tail === 'left' ? inv(alpha) : inv(1 - alpha), 3);
+      const critStr = tail === 'two' ? `&plusmn;${fmt(inv(1 - alpha / 2), 3)}` : fmt(tail === 'left' ? inv(alpha) : inv(1 - alpha), 3);
 
       document.getElementById('statLabel').textContent = isT ? 't-Statistic' : 'z-Statistic';
       document.getElementById('statVal').textContent = fmt(stat, 4);
@@ -435,9 +402,7 @@
 
       const banner = document.getElementById('verdictBanner');
       banner.className = `verdict ${reject ? 'reject' : 'fail'}`;
-      banner.textContent = reject
-        ? `Reject H₀ (p = ${fmt(pval, 4)} ≤ α = ${alpha})`
-        : `Fail to Reject H₀ (p = ${fmt(pval, 4)} > α = ${alpha})`;
+      banner.textContent = reject ? `Reject H₀ (p = ${fmt(pval, 4)} ≤ α = ${alpha})` : `Fail to Reject H₀ (p = ${fmt(pval, 4)} > α = ${alpha})`;
 
       const paramWord = state.test === 'p1' ? 'population proportion' : state.test === 't2' ? 'difference between the two population means' : 'population mean';
       const nullTarget = state.test === 'p1' ? state.p1.p0 : state.test === 't2' ? '0' : state[state.test].mu0;
@@ -450,7 +415,6 @@
         <div class="step-item"><div class="step-title">Step 4: Find the p-Value &amp; Compare to &alpha;</div><div class="math-block">${probText}</div><div>Since ${fmt(pval, 4)} ${reject ? '&le;' : '&gt;'} ${alpha}, we <strong>${reject ? 'reject' : 'fail to reject'} H<sub>0</sub></strong>.</div></div>
         <div class="step-item"><div class="step-title">Step 5: Plain-English Exam Conclusion</div><div>${lastConclusion}</div></div>
       `;
-
       drawCurve(stat, df, tail, alpha, isT);
     }
 
@@ -488,7 +452,6 @@
 
     document.getElementById('tailSelect').addEventListener('change', calculate);
     document.getElementById('alphaInput').addEventListener('change', calculate);
-
     document.getElementById('presetSelect').addEventListener('change', e => {
       const v = e.target.value;
       if (!v) return;
@@ -497,9 +460,7 @@
       document.querySelectorAll('.tabs [data-test]').forEach(b => b.classList.toggle('active', b.dataset.test === v));
       document.getElementById('modeSummaryBtn').classList.add('active');
       document.getElementById('modeRawBtn').classList.remove('active');
-      if (v === 't1') document.getElementById('tailSelect').value = 'left';
-      else if (v === 'p1') document.getElementById('tailSelect').value = 'right';
-      else document.getElementById('tailSelect').value = 'two';
+      document.getElementById('tailSelect').value = v === 't1' ? 'left' : v === 'p1' ? 'right' : 'two';
       renderInputs();
       calculate();
       e.target.value = '';
