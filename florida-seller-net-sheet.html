@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florida Seller Net Sheet &amp; Closing Cost Calculator</title>
+  <meta name="description" content="Estimate your Florida home sale net proceeds in seconds. Includes Florida deed doc stamps, promulgated title insurance, property tax proration, Quick Seller &amp; Detailed Agent modes." />
+  <link rel="canonical" href="https://calculators.andrewkennon.com/florida-seller-net-sheet" />
+  <meta property="og:title" content="Florida Seller Net Sheet &amp; Closing Cost Calculator" />
+  <meta property="og:description" content="Calculate Florida closing costs, doc stamps, title insurance, and net seller proceeds with printable summary." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calculators.andrewkennon.com/florida-seller-net-sheet" />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+  --bg: #f4f7fb;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.09), transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.1);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16), transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --danger: #fca5a5;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --success: #86efac;
+  --success-soft: rgba(74, 222, 128, 0.15);
+  --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* WCAG Skip Link & Focus Rings */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header */
+.site-header {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+
+.brand-badge {
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: #fff;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  font-size: 0.87rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  text-decoration: none;
+}
+
+.theme-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero { padding: 2.25rem 0 1.5rem; }
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 720px;
+  font-size: 1.05rem;
+}
+
+/* Layouts & Cards */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .calc-grid {
+    grid-template-columns: 410px 1fr;
+    align-items: start;
+  }
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem;
+}
+
+.card h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card h3 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.tag.finance { background: var(--accent-soft); color: var(--accent); }
+
+/* Segmented Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+}
+
+.tab-btn {
+  flex: 1 1 auto;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.48rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+/* Inputs & Sliders */
+.field { margin-bottom: 1rem; }
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+.field-val {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.field input[type="number"],
+.field input[type="text"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  margin-top: 0.45rem;
+  cursor: pointer;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { background: var(--border); text-decoration: none; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
+
+/* KPIs & Verdict */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.verdict {
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+  font-size: 0.95rem;
+}
+.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+
+/* Stacked Breakdown Bar */
+.stack-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+}
+
+/* Charts */
+.chart-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: var(--surface-alt);
+  margin-bottom: 1rem;
+}
+.chart-box svg { width: 100%; height: auto; display: block; }
+
+/* Accessible Step-by-Step Math Formatting */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step-item {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  background: var(--surface-alt);
+}
+
+.step-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
+  color: var(--primary);
+}
+
+.math-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.math-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.math-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+math {
+  font-size: 1.05rem;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  color: var(--text);
+}
+
+.math-result {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* FAQ & Footer */
+.seo-section { margin: 2rem 0 3rem; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.faq-item p { margin: 0; color: var(--text-muted); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+@media print {
+  .site-header, .no-print, .site-footer, .skip-link { display: none !important; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
+
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Florida Seller Net Sheet & Closing Cost Calculator",
+    "url": "https://calculators.andrewkennon.com/florida-seller-net-sheet",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/hypothesis-test-calculator">Hypothesis Test</a>
+          <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
+          <a href="/loan-payoff-calculator">Loan Payoff</a>
+          <a class="active" href="/florida-seller-net-sheet">FL Seller Net Sheet</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <div class="hero-pill">Florida Real Estate &middot; Interactive Web App</div>
+      <h1>Florida Seller Net Sheet &amp; Closing Cost Calculator</h1>
+      <p>Estimate your true take-home proceeds using Florida documentary stamp taxes, promulgated owner's title insurance tiers, and arrears property tax proration.</p>
+    </section>
+
+    <section class="calc-grid">
+      <div class="card">
+        <h2>Calculator Mode</h2>
+        <div class="tabs" role="tablist" aria-label="Seller net sheet mode">
+          <button class="tab-btn active" id="modeSellerBtn" type="button">Quick Estimate (Seller)</button>
+          <button class="tab-btn" id="modeAgentBtn" type="button">Detailed (Agent)</button>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><label for="flPrice">Expected Sale Price</label><span class="field-val" id="vFlPrice">$425,000</span></div>
+          <input id="flPrice" type="number" step="5000" value="425000">
+          <input id="flPriceRange" type="range" min="100000" max="2000000" step="5000" value="425000" aria-label="Expected Sale Price slider">
+        </div>
+        <div class="field"><label for="flMortgage">Mortgage Payoff ($)</label><input id="flMortgage" type="number" step="1000" min="0" value="185000"></div>
+        <div class="row-2">
+          <div class="field">
+            <label for="flCounty">County &amp; Title Custom</label>
+            <select id="flCounty">
+              <option value="standard" selected>Standard FL ($0.70/$100, Seller pays Title)</option>
+              <option value="buyer_title">FL (Buyer pays Title, e.g. Sarasota/Lee)</option>
+              <option value="miami">Miami-Dade ($0.60/$100, Buyer pays Title)</option>
+            </select>
+          </div>
+          <div class="field"><label for="flCloseDate">Target Closing Date</label><input id="flCloseDate" type="date" value="2026-12-30"></div>
+        </div>
+
+        <div id="agentFields" style="display:none;border-top:1px solid var(--border);padding-top:0.85rem;margin-top:0.5rem;">
+          <div class="row-2">
+            <div class="field"><label for="flComm">Total Commission (%)</label><input id="flComm" type="number" step="0.25" min="0" value="5.5"></div>
+            <div class="field">
+              <label for="flTitleType">Owner's Title Rate</label>
+              <select id="flTitleType">
+                <option value="original" selected>Original Promulgated</option>
+                <option value="reissue">Reissue Rate (prior policy)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="flTaxBill">Annual Tax Bill ($)</label><input id="flTaxBill" type="number" step="100" min="0" placeholder="Auto ~1.1%"></div>
+            <div class="field"><label for="flFees">Settlement / Lien / Search ($)</label><input id="flFees" type="number" step="50" min="0" value="945"></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="flHoa">HOA / Estoppel ($)</label><input id="flHoa" type="number" step="50" min="0" value="250"></div>
+            <div class="field"><label for="flCredits">Seller Credits / Repairs ($)</label><input id="flCredits" type="number" step="250" min="0" value="0"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary no-print" type="button" onclick="window.print()" style="width:100%;margin-top:0.5rem;">Print / Save PDF Net Sheet</button>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div id="flBanner" class="verdict fail">Estimated Net Proceeds Ready</div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-label">Estimated Net Proceeds</div><div class="kpi-value" id="flNet">—</div></div>
+            <div class="kpi"><div class="kpi-label">Total Closing Costs</div><div class="kpi-value" id="flCosts">—</div></div>
+            <div class="kpi"><div class="kpi-label">Mortgage Payoff</div><div class="kpi-value" id="flPayoffOut">—</div></div>
+          </div>
+
+          <div class="stack-bar" id="flStack" aria-hidden="true"></div>
+          <div class="stack-legend" id="flLegend"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Line Item</th><th>Details / Rate</th><th>Amount</th></tr></thead>
+              <tbody id="flTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="card" style="margin-top:20px;">
+      <h2>Step-by-Step Closing Cost &amp; Net Proceeds Math</h2>
+      <div id="flSteps"></div>
+    </section>
+
+    <section class="seo-section card">
+      <h2>Florida Seller Closing Costs Explained</h2>
+      <div class="faq-item">
+        <h3>How are Florida Documentary Stamp Taxes calculated?</h3>
+        <p>In 66 of Florida's 67 counties, the deed documentary stamp tax is <strong>$0.70 per $100</strong> (rounded up to the nearest $100) of the sale price. In Miami-Dade County, it is <strong>$0.60 per $100</strong> for single-family residences.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is property tax a debit to the seller in Florida?</h3>
+        <p>Florida property taxes are paid in arrears (covering January 1 through December 31, billed in November). At closing, the seller credits the buyer for the days of the year the seller owned the home.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
+      <span><a href="/">All Calculators</a> &middot; <a href="/privacy-disclosure">Privacy &amp; Disclosure</a></span>
+    </div>
+  </footer>
+
+  <script>
+// Shared accessible UI helpers (theme toggle, ARIA tabs, live regions) + math utilities
+
+(function initAccessibleUI() {
+  const saved = localStorage.getItem('ak_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Add Skip to Main Content link automatically if not present
+    if (!document.querySelector('.skip-link')) {
+      const main = document.querySelector('main');
+      if (main) {
+        if (!main.id) main.id = 'main-content';
+        const skip = document.createElement('a');
+        skip.href = `#${main.id}`;
+        skip.className = 'skip-link';
+        skip.textContent = 'Skip to main content';
+        document.body.prepend(skip);
+      }
+    }
+
+    // 2. Theme toggle with aria-pressed
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      const syncBtn = t => {
+        btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      };
+      syncBtn(saved);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ak_theme', next);
+        syncBtn(next);
+      });
+    }
+
+    // 3. Sync ARIA role="tab" & aria-selected on all tablists
+    document.querySelectorAll('.tabs').forEach(tablist => {
+      tablist.setAttribute('role', 'tablist');
+      const syncTabs = () => {
+        tablist.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        });
+      };
+      syncTabs();
+      tablist.addEventListener('click', () => setTimeout(syncTabs, 0));
+    });
+
+    // 4. Add aria-live="polite" to verdict banners
+    document.querySelectorAll('.verdict').forEach(v => {
+      v.setAttribute('aria-live', 'polite');
+      v.setAttribute('role', 'status');
+    });
+  });
+})();
+
+function normalPdf(x) {
+  return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+}
+
+function erf(x) {
+  const sign = x >= 0 ? 1 : -1;
+  const ax = Math.abs(x);
+  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+  const t = 1 / (1 + p * ax);
+  const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax);
+  return sign * y;
+}
+
+function normalCdf(z) {
+  return 0.5 * (1 + erf(z / Math.SQRT2));
+}
+
+function normalInv(p) {
+  if (p <= 0 || p >= 1) return NaN;
+  const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239e0];
+  const b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1];
+  const c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838e0, -2.549732539343734e0, 4.374664141464968e0, 2.938163982698783e0];
+  const d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996e0, 3.754408661907416e0];
+  const plow = 0.02425, phigh = 1 - plow;
+  let q, r;
+  if (p < plow) {
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+           ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  if (phigh < p) {
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+            ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  q = p - 0.5;
+  r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+         (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+
+function logGamma(z) {
+  const g = 7;
+  const p = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+    771.32342877765313, -176.61502916214059, 12.507343278686905,
+    -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+  ];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+  z -= 1;
+  let x = p[0];
+  for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+  const t = z + g + 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+
+function betacf(a, b, x) {
+  const MAXIT = 200, EPS = 3e-10, FPMIN = 1e-30;
+  let qab = a + b, qap = a + 1, qam = a - 1;
+  let c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < FPMIN) d = FPMIN;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= MAXIT; m++) {
+    let m2 = 2 * m;
+    let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    let del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < EPS) break;
+  }
+  return h;
+}
+
+function betainc(a, b, x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+  return 1 - bt * betacf(b, a, 1 - x) / b;
+}
+
+function tPdf(x, df) {
+  const c = Math.exp(logGamma((df + 1) / 2) - logGamma(df / 2)) / Math.sqrt(df * Math.PI);
+  return c * Math.pow(1 + (x * x) / df, -(df + 1) / 2);
+}
+
+function tCdf(t, df) {
+  const x = df / (df + t * t);
+  const ib = 0.5 * betainc(df / 2, 0.5, x);
+  return t >= 0 ? 1 - ib : ib;
+}
+
+function tInv(p, df) {
+  if (p <= 0 || p >= 1) return NaN;
+  if (df > 200) return normalInv(p);
+  let low = -50, high = 50;
+  for (let i = 0; i < 60; i++) {
+    const mid = (low + high) / 2;
+    if (tCdf(mid, df) < p) low = mid;
+    else high = mid;
+  }
+  return (low + high) / 2;
+}
+
+function parseRawData(str) {
+  const nums = str.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).map(Number).filter(n => Number.isFinite(n));
+  const n = nums.length;
+  if (n < 2) return null;
+  const mean = nums.reduce((a, b) => a + b, 0) / n;
+  const variance = nums.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
+  return { n, mean, sd: Math.sqrt(variance), nums };
+}
+
+function fmt(n, digits = 4) {
+  if (!Number.isFinite(n)) return '—';
+  return Number(n.toFixed(digits)).toString();
+}
+
+function fmtMoney(n) {
+  if (!Number.isFinite(n)) return '$0';
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+}
+
+function fmtMoney2(n) {
+  if (!Number.isFinite(n)) return '$0.00';
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+}
+
+// Helper to render accessible multi-line MathML step blocks
+function stepLines(lines) {
+  return `<div class="math-lines">${lines.map(([tag, html]) =>
+    `<div class="math-line"><span class="math-tag">${tag}</span><div>${html}</div></div>`
+  ).join('')}</div>`;
+}
+
+</script>
+  <script>
+    let flMode = 'seller';
+    function flTitlePremium(price, isReissue) {
+      if (price <= 0) return 0;
+      const first100k = Math.min(price, 100000), over100k = Math.max(0, price - 100000);
+      return (Math.ceil(first100k / 1000) * (isReissue ? 3.30 : 5.75)) + (Math.ceil(over100k / 1000) * (isReissue ? 3.00 : 5.00));
+    }
+
+    function updateFl() {
+      const price = +document.getElementById('flPrice').value || 0, payoff = +document.getElementById('flMortgage').value || 0;
+      const county = document.getElementById('flCounty').value, dateVal = document.getElementById('flCloseDate').value;
+      document.getElementById('vFlPrice').textContent = fmtMoney(price);
+
+      const commPct = flMode === 'seller' ? 5.5 : (+document.getElementById('flComm').value || 0);
+      const isReissue = flMode === 'agent' && document.getElementById('flTitleType').value === 'reissue';
+      const taxOverride = flMode === 'agent' ? parseFloat(document.getElementById('flTaxBill').value) : NaN;
+      const annualTax = Number.isFinite(taxOverride) ? taxOverride : price * 0.011;
+      const fees = flMode === 'seller' ? 945 : (+document.getElementById('flFees').value || 0);
+      const hoa = flMode === 'seller' ? 0 : (+document.getElementById('flHoa').value || 0);
+      const credits = flMode === 'seller' ? 0 : (+document.getElementById('flCredits').value || 0);
+
+      const docRate = county === 'miami' ? 0.60 : 0.70, docStamps = Math.ceil(price / 100) * docRate;
+      const sellerPaysTitle = county === 'standard', titleCost = sellerPaysTitle ? flTitlePremium(price, isReissue) : 0;
+      const commCost = price * (commPct / 100);
+
+      let dayOfYear = 180;
+      if (dateVal) {
+        const d = new Date(dateVal + 'T12:00:00'), start = new Date(d.getFullYear(), 0, 1);
+        dayOfYear = Math.max(1, Math.min(365, Math.round((d - start) / 86400000) + 1));
+      }
+      const taxProration = (annualTax / 365) * dayOfYear;
+      const totalCosts = commCost + docStamps + titleCost + taxProration + fees + hoa + credits;
+      const net = price - payoff - totalCosts;
+
+      document.getElementById('flNet').textContent = fmtMoney(net);
+      document.getElementById('flCosts').textContent = fmtMoney(totalCosts);
+      document.getElementById('flPayoffOut').textContent = fmtMoney(payoff);
+      document.getElementById('flBanner').textContent = `Estimated Net Seller Proceeds: ${fmtMoney(net)} (${fmt((net / Math.max(price, 1)) * 100, 1)}% of sale price)`;
+
+      const parts = [{ label: 'Net Proceeds', val: Math.max(0, net), color: '#16a34a' }, { label: 'Mortgage Payoff', val: payoff, color: '#64748b' }, { label: 'Closing Costs', val: totalCosts, color: '#2563eb' }];
+      const totP = parts.reduce((a, b) => a + b.val, 0) || 1;
+      document.getElementById('flStack').innerHTML = parts.map(p => `<div style="width:${(p.val / totP) * 100}%;background:${p.color};"></div>`).join('');
+      document.getElementById('flLegend').innerHTML = parts.map(p => `<span><span class="dot" style="background:${p.color}"></span>${p.label}: <strong>${fmtMoney(p.val)}</strong></span>`).join('');
+
+      const estBadge = flMode === 'seller' ? ' (Est.)' : '';
+      document.getElementById('flTable').innerHTML = `
+        <tr><td>Sale Price</td><td>Gross Contract Price</td><td><strong>${fmtMoney(price)}</strong></td></tr>
+        <tr><td>Mortgage Payoff</td><td>Existing Loan Balance</td><td>&minus;${fmtMoney(payoff)}</td></tr>
+        <tr><td>Commission${estBadge}</td><td>${fmt(commPct, 2)}% of Sale Price</td><td>&minus;${fmtMoney(commCost)}</td></tr>
+        <tr><td>FL Deed Doc Stamps</td><td>$${fmt(docRate, 2)} per $100</td><td>&minus;${fmtMoney(docStamps)}</td></tr>
+        <tr><td>Owner's Title Insurance</td><td>${sellerPaysTitle ? (isReissue ? 'Reissue Promulgated' : 'Original Promulgated') : 'Buyer Pays by County Custom'}</td><td>&minus;${fmtMoney(titleCost)}</td></tr>
+        <tr><td>Property Tax Proration${Number.isFinite(taxOverride) ? '' : ' (Est.)'}</td><td>Day ${dayOfYear}/365 of ${fmtMoney(annualTax)}/yr</td><td>&minus;${fmtMoney(taxProration)}</td></tr>
+        <tr><td>Settlement, Search &amp; Recording${estBadge}</td><td>Title/Closing &amp; Lien Search</td><td>&minus;${fmtMoney(fees)}</td></tr>
+        ${hoa > 0 ? `<tr><td>HOA / Estoppel</td><td>Association Transfer</td><td>&minus;${fmtMoney(hoa)}</td></tr>` : ''}
+        ${credits > 0 ? `<tr><td>Seller Credits / Repairs</td><td>Negotiated Concessions</td><td>&minus;${fmtMoney(credits)}</td></tr>` : ''}
+        <tr><td><strong>Estimated Net Proceeds</strong></td><td><strong>Cash to Seller at Closing</strong></td><td><strong>${fmtMoney(net)}</strong></td></tr>
+      `;
+
+      const units100 = Math.ceil(price / 100);
+      const first100k = Math.min(price, 100000), over100k = Math.max(0, price - 100000);
+      const r1 = isReissue ? 3.30 : 5.75, r2 = isReissue ? 3.00 : 5.00;
+      const otherFees = fees + hoa + credits;
+
+      const titleMath = sellerPaysTitle
+        ? [
+            { tag: 'Rule', html: `<math><mtext>Title</mtext><mo>=</mo><mrow><mo>&lceil;</mo><mfrac><msub><mi>P</mi><mrow><mo>&le;</mo><mn>100</mn><mtext>k</mtext></mrow></msub><mn>1000</mn></mfrac><mo>&rceil;</mo></mrow><mo>&times;</mo><mn>${fmt(r1,2)}</mn><mo>+</mo><mrow><mo>&lceil;</mo><mfrac><msub><mi>P</mi><mrow><mo>&gt;</mo><mn>100</mn><mtext>k</mtext></mrow></msub><mn>1000</mn></mfrac><mo>&rceil;</mo></mrow><mo>&times;</mo><mn>${fmt(r2,2)}</mn></math>` },
+            { tag: 'Plug In', html: `<math><mo>=</mo><mn>${Math.ceil(first100k/1000)}</mn><mo>&times;</mo><mn>$${fmt(r1,2)}</mn><mo>+</mo><mn>${Math.ceil(over100k/1000)}</mn><mo>&times;</mo><mn>$${fmt(r2,2)}</mn></math>` },
+            { tag: 'Answer', cls: 'math-result', html: `<math><mtext>Owner's Title Insurance</mtext><mo>=</mo><mn>${fmtMoney(titleCost)}</mn></math>` }
+          ]
+        : [
+            { tag: 'County Custom', html: `<math><mtext>Owner's Title Paid by Buyer</mtext><mo>=</mo><mn>$0.00</mn></math>` }
+          ];
+
+      document.getElementById('flSteps').innerHTML = `
+        <div class="step"><strong>Step 1: Commission &amp; Florida Deed Doc Stamps</strong>
+          ${stepLines([
+            { tag: 'Commission', html: `<math><mtext>Comm</mtext><mo>=</mo><mn>${fmtMoney(price)}</mn><mo>&times;</mo><mn>${fmt(commPct, 2)}%</mn><mo>=</mo><mn>${fmtMoney(commCost)}</mn></math>` },
+            { tag: 'Doc Stamps', html: `<math><mtext>Stamps</mtext><mo>=</mo><mrow><mo>&lceil;</mo><mfrac><mn>${fmtMoney(price)}</mn><mn>100</mn></mfrac><mo>&rceil;</mo></mrow><mo>&times;</mo><mn>$${fmt(docRate, 2)}</mn><mo>=</mo><mn>${units100.toLocaleString()}</mn><mo>&times;</mo><mn>$${fmt(docRate, 2)}</mn><mo>=</mo><mn>${fmtMoney(docStamps)}</mn></math>` }
+          ])}
+        </div>
+        <div class="step"><strong>Step 2: Promulgated Owner's Title Insurance</strong>
+          ${stepLines(titleMath)}
+        </div>
+        <div class="step"><strong>Step 3: Property Tax Proration (Paid in Arrears)</strong>
+          ${stepLines([
+            { tag: 'Formula', html: `<math><mtext>Tax Proration</mtext><mo>=</mo><mfrac><mtext>Annual Tax</mtext><mn>365</mn></mfrac><mo>&times;</mo><mtext>Days Owned</mtext></math>` },
+            { tag: 'Plug In', html: `<math><mo>=</mo><mfrac><mn>${fmtMoney(annualTax)}</mn><mn>365</mn></mfrac><mo>&times;</mo><mn>${dayOfYear}</mn><mo>=</mo><mn>${fmtMoney(annualTax / 365)}</mn><mo>/</mo><mtext>day</mtext><mo>&times;</mo><mn>${dayOfYear}</mn></math>` },
+            { tag: 'Answer', cls: 'math-result', html: `<math><mtext>Tax Proration</mtext><mo>=</mo><mn>${fmtMoney(taxProration)}</mn></math>` }
+          ])}
+        </div>
+        <div class="step"><strong>Step 4: Total Closing Costs &amp; Net Seller Proceeds</strong>
+          ${stepLines([
+            { tag: 'Total Costs', html: `<math><mtext>Costs</mtext><mo>=</mo><mn>${fmtMoney(commCost)}</mn><mo>+</mo><mn>${fmtMoney(docStamps)}</mn><mo>+</mo><mn>${fmtMoney(titleCost)}</mn><mo>+</mo><mn>${fmtMoney(taxProration)}</mn><mo>+</mo><mn>${fmtMoney(otherFees)}</mn><mo>=</mo><mn>${fmtMoney(totalCosts)}</mn></math>` },
+            { tag: 'Net Proceeds', cls: 'math-result', html: `<math><mtext>Net</mtext><mo>=</mo><mn>${fmtMoney(price)}</mn><mo>&minus;</mo><mn>${fmtMoney(payoff)}</mn><mo>&minus;</mo><mn>${fmtMoney(totalCosts)}</mn><mo>=</mo><mn>${fmtMoney(net)}</mn></math>` }
+          ])}
+        </div>
+      `;
+    }
+
+    document.getElementById('modeSellerBtn').addEventListener('click', () => {
+      flMode = 'seller'; document.getElementById('modeSellerBtn').classList.add('active'); document.getElementById('modeAgentBtn').classList.remove('active');
+      document.getElementById('agentFields').style.display = 'none'; updateFl();
+    });
+    document.getElementById('modeAgentBtn').addEventListener('click', () => {
+      flMode = 'agent'; document.getElementById('modeAgentBtn').classList.add('active'); document.getElementById('modeSellerBtn').classList.remove('active');
+      document.getElementById('agentFields').style.display = 'block'; updateFl();
+    });
+    const fp = document.getElementById('flPrice'), fpr = document.getElementById('flPriceRange');
+    fp.addEventListener('input', () => { fpr.value = fp.value; updateFl(); });
+    fpr.addEventListener('input', () => { fp.value = fpr.value; updateFl(); });
+    document.querySelectorAll('input:not(#flPrice):not(#flPriceRange), select').forEach(el => el.addEventListener('input', updateFl));
+    updateFl();
+  </script>
+</body>
+</html>

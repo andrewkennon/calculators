@@ -19,22 +19,19 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
   --surface: #ffffff;
   --surface-alt: #f8fafc;
-  --surface-elevated: #ffffff;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --text: #0f172a;
   --text-muted: #475569;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: rgba(37, 99, 235, 0.1);
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.1);
-  --amber: #d97706;
-  --purple: #7c3aed;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.1);
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.1);
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
@@ -49,19 +46,18 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
   --surface: #111827;
   --surface-alt: #1e293b;
-  --surface-elevated: #162032;
   --border: #1f2937;
   --border-strong: #334155;
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-soft: rgba(59, 130, 246, 0.16);
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --danger: #f87171;
+  --text-muted: #cbd5e1;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --danger: #fca5a5;
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --success: #4ade80;
+  --success: #86efac;
   --success-soft: rgba(74, 222, 128, 0.15);
   --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.55);
@@ -84,6 +80,27 @@ body {
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* WCAG Skip Link & Focus Rings */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .container {
   max-width: 1180px;
   margin: 0 auto;
@@ -92,7 +109,7 @@ a:hover { text-decoration: underline; }
 
 /* Header */
 .site-header {
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -120,17 +137,15 @@ a:hover { text-decoration: underline; }
   gap: 0.6rem;
   letter-spacing: -0.02em;
 }
-
 .brand:hover { text-decoration: none; }
 
 .brand-badge {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #2563eb, #0d9488);
   color: #fff;
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
   border-radius: 8px;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
 .nav-right {
@@ -163,20 +178,18 @@ a:hover { text-decoration: underline; }
 }
 
 .theme-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   color: var(--text);
   border-radius: 8px;
-  padding: 0.4rem 0.65rem;
+  padding: 0.4rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 /* Hero */
-.hero {
-  padding: 2.25rem 0 1.5rem;
-}
+.hero { padding: 2.25rem 0 1.5rem; }
 
 .hero-pill {
   display: inline-flex;
@@ -275,11 +288,7 @@ a:hover { text-decoration: underline; }
   color: var(--primary);
   margin-bottom: 0.5rem;
 }
-
-.tag.finance {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
+.tag.finance { background: var(--accent-soft); color: var(--accent); }
 
 /* Segmented Tabs */
 .tabs {
@@ -309,7 +318,7 @@ a:hover { text-decoration: underline; }
 .tab-btn.active {
   background: var(--surface);
   color: var(--primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
 }
 
 /* Inputs & Sliders */
@@ -324,9 +333,16 @@ a:hover { text-decoration: underline; }
 
 .field label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.field small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
 }
 
 .field-val {
@@ -338,6 +354,7 @@ a:hover { text-decoration: underline; }
 
 .field input[type="number"],
 .field input[type="text"],
+.field input[type="date"],
 .field select,
 .field textarea {
   width: 100%;
@@ -348,15 +365,12 @@ a:hover { text-decoration: underline; }
   font-family: inherit;
   background: var(--surface-alt);
   color: var(--text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
   background: var(--surface);
 }
 
@@ -386,22 +400,16 @@ input[type="range"] {
   background: var(--surface-alt);
   color: var(--text);
   cursor: pointer;
-  transition: all 0.15s ease;
 }
-
 .btn:hover { background: var(--border); text-decoration: none; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25);
 }
-
-.btn-primary:hover {
-  filter: brightness(1.08);
-  text-decoration: none;
-}
+.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
 
 /* KPIs & Verdict */
 .kpi-row {
@@ -440,14 +448,10 @@ input[type="range"] {
   font-weight: 600;
   margin-bottom: 1.1rem;
   font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
 }
-
-.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
-.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
-.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
 
 /* Stacked Breakdown Bar */
 .stack-bar {
@@ -463,7 +467,7 @@ input[type="range"] {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
@@ -484,44 +488,65 @@ input[type="range"] {
   background: var(--surface-alt);
   margin-bottom: 1rem;
 }
+.chart-box svg { width: 100%; height: auto; display: block; }
 
-.chart-box svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Worked Steps */
+/* Accessible Step-by-Step Math Formatting */
 .steps-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .step-item {
   border: 1px solid var(--border);
   border-left: 4px solid var(--primary);
   border-radius: 12px;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.15rem;
   background: var(--surface-alt);
 }
 
 .step-title {
   font-weight: 700;
-  font-size: 0.92rem;
-  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
   color: var(--primary);
 }
 
-.math-block {
-  font-family: var(--mono);
+.math-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.math-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 0.65rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 8px;
-  font-size: 0.85rem;
   overflow-x: auto;
-  margin: 0.4rem 0;
+}
+
+.math-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+math {
+  font-size: 1.05rem;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  color: var(--text);
+}
+
+.math-result {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
 }
 
 /* Tables */
@@ -544,11 +569,10 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   color: var(--text-muted);
   font-size: 0.85rem;
 }
-
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
 @media print {
-  .site-header, .no-print, .site-footer { display: none !important; }
+  .site-header, .no-print, .site-footer, .skip-link { display: none !important; }
   .calc-grid { grid-template-columns: 1fr; }
   .card { box-shadow: none; border: 1px solid #ccc; }
 }
@@ -574,16 +598,16 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
         <nav class="nav-links" aria-label="Main navigation">
           <a href="/hypothesis-test-calculator">Hypothesis Test</a>
           <a class="active" href="/confidence-interval-calculator">Confidence Interval</a>
-          <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
-          <a href="/loan-payoff-calculator">Loan Payoff</a>
-          <a href="/compound-interest-calculator">Compound Interest</a>
+          <a href="/chi-square-calculator">Chi-Square</a>
+          <a href="/normal-distribution-calculator">Normal / Z</a>
+          <a href="/mortgage-calculator">Mortgage</a>
         </nav>
         <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="hero">
       <div class="hero-pill">Statistics &middot; Interactive Web App</div>
       <h1>Confidence Interval &amp; Sample Size Calculator</h1>
@@ -593,12 +617,12 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
     <section class="calc-grid">
       <div class="card">
         <h2>Calculator Mode</h2>
-        <div class="tabs" role="tablist">
-          <button class="tab-btn active" data-mode="t_ci">1-Sample t CI</button>
-          <button class="tab-btn" data-mode="z_ci">1-Sample Z CI</button>
-          <button class="tab-btn" data-mode="p_ci">1-Prop Z CI</button>
-          <button class="tab-btn" data-mode="n_prop">Sample Size (Prop)</button>
-          <button class="tab-btn" data-mode="n_mean">Sample Size (Mean)</button>
+        <div class="tabs" role="tablist" aria-label="Confidence interval or sample size mode">
+          <button class="tab-btn active" data-mode="t_ci" type="button">1-Sample t CI</button>
+          <button class="tab-btn" data-mode="z_ci" type="button">1-Sample Z CI</button>
+          <button class="tab-btn" data-mode="p_ci" type="button">1-Prop Z CI</button>
+          <button class="tab-btn" data-mode="n_prop" type="button">Sample Size (Prop)</button>
+          <button class="tab-btn" data-mode="n_mean" type="button">Sample Size (Mean)</button>
         </div>
 
         <div id="ciInputs"></div>
@@ -642,7 +666,7 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
       </div>
       <div class="faq-item">
         <h3>What if I don't have a prior estimate for p&#770; in sample size?</h3>
-        <p>Use the conservative value <strong>p&#770; = 0.50</strong>. Because 0.5 &times; 0.5 = 0.25 is the maximum possible value of p(1 - p), it guarantees your sample size is large enough for any true proportion.</p>
+        <p>Use the conservative value <strong>p&#770; = 0.50</strong>. Because 0.5 &times; 0.5 = 0.25 is the maximum possible value of p(1 &minus; p), it guarantees your sample size is large enough for any true proportion.</p>
       </div>
     </section>
   </main>
@@ -650,25 +674,64 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
-      <span><a href="/">All Calculators</a></span>
+      <span><a href="/">All Calculators</a> &middot; <a href="/privacy-disclosure">Privacy &amp; Disclosure</a></span>
     </div>
   </footer>
 
   <script>
-// Shared UI theme toggle + statistical & financial math utilities
+// Shared accessible UI helpers (theme toggle, ARIA tabs, live regions) + math utilities
 
-(function initTheme() {
+(function initAccessibleUI() {
   const saved = localStorage.getItem('ak_theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
+
   window.addEventListener('DOMContentLoaded', () => {
+    // 1. Add Skip to Main Content link automatically if not present
+    if (!document.querySelector('.skip-link')) {
+      const main = document.querySelector('main');
+      if (main) {
+        if (!main.id) main.id = 'main-content';
+        const skip = document.createElement('a');
+        skip.href = `#${main.id}`;
+        skip.className = 'skip-link';
+        skip.textContent = 'Skip to main content';
+        document.body.prepend(skip);
+      }
+    }
+
+    // 2. Theme toggle with aria-pressed
     const btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    btn.textContent = saved === 'dark' ? 'Light Mode' : 'Dark Mode';
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('ak_theme', next);
-      btn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    if (btn) {
+      const syncBtn = t => {
+        btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      };
+      syncBtn(saved);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ak_theme', next);
+        syncBtn(next);
+      });
+    }
+
+    // 3. Sync ARIA role="tab" & aria-selected on all tablists
+    document.querySelectorAll('.tabs').forEach(tablist => {
+      tablist.setAttribute('role', 'tablist');
+      const syncTabs = () => {
+        tablist.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        });
+      };
+      syncTabs();
+      tablist.addEventListener('click', () => setTimeout(syncTabs, 0));
+    });
+
+    // 4. Add aria-live="polite" to verdict banners
+    document.querySelectorAll('.verdict').forEach(v => {
+      v.setAttribute('aria-live', 'polite');
+      v.setAttribute('role', 'status');
     });
   });
 })();
@@ -808,6 +871,13 @@ function fmtMoney2(n) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 }
 
+// Helper to render accessible multi-line MathML step blocks
+function stepLines(lines) {
+  return `<div class="math-lines">${lines.map(([tag, html]) =>
+    `<div class="math-line"><span class="math-tag">${tag}</span><div>${html}</div></div>`
+  ).join('')}</div>`;
+}
+
 </script>
   <script>
     const ciState = {
@@ -819,26 +889,27 @@ function fmtMoney2(n) {
       n_mean: { sigma: 12, E: 2.5 }
     };
 
+    function cfld(id, label, val, attrs) {
+      return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" ${attrs} value="${val}"></div>`;
+    }
+
     function renderCiInputs() {
       const el = document.getElementById('ciInputs');
       const m = ciState.mode, d = ciState[m];
       if (m === 't_ci') {
-        el.innerHTML = `<div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
-          <div class="row-2"><div class="field"><label>Sample SD (s)</label><input type="number" step="any" min="0.0001" data-k="s" value="${d.s}"></div>
-          <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div></div>`;
+        el.innerHTML = cfld('ci_xbar', 'Sample Mean (x&#772;)', d.xbar, 'step="any" data-k="xbar"') +
+          `<div class="row-2">${cfld('ci_s', 'Sample SD (s)', d.s, 'step="any" min="0.0001" data-k="s"')}${cfld('ci_n', 'Sample Size (n)', d.n, 'step="1" min="2" data-k="n"')}</div>`;
       } else if (m === 'z_ci') {
-        el.innerHTML = `<div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
-          <div class="row-2"><div class="field"><label>Population SD (&sigma;)</label><input type="number" step="any" min="0.0001" data-k="sigma" value="${d.sigma}"></div>
-          <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div></div>`;
+        el.innerHTML = cfld('ci_xbar', 'Sample Mean (x&#772;)', d.xbar, 'step="any" data-k="xbar"') +
+          `<div class="row-2">${cfld('ci_sigma', 'Population SD (&sigma;)', d.sigma, 'step="any" min="0.0001" data-k="sigma"')}${cfld('ci_n', 'Sample Size (n)', d.n, 'step="1" min="2" data-k="n"')}</div>`;
       } else if (m === 'p_ci') {
-        el.innerHTML = `<div class="row-2"><div class="field"><label>Successes (x)</label><input type="number" step="1" min="0" data-k="x" value="${d.x}"></div>
-          <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div></div>`;
+        el.innerHTML = `<div class="row-2">${cfld('ci_x', 'Successes (x)', d.x, 'step="1" min="0" data-k="x"')}${cfld('ci_n', 'Sample Size (n)', d.n, 'step="1" min="2" data-k="n"')}</div>`;
       } else if (m === 'n_prop') {
-        el.innerHTML = `<div class="field"><label>Estimated Proportion (p&#770;, use 0.5 if unknown)</label><input type="number" step="0.01" min="0.01" max="0.99" data-k="p" value="${d.p}"></div>
-          <div class="field"><label>Target Margin of Error (E, e.g. 0.03 for 3%)</label><input type="number" step="0.005" min="0.001" max="0.5" data-k="E" value="${d.E}"></div>`;
+        el.innerHTML = cfld('ci_p', 'Estimated Proportion (p&#770;, use 0.5 if unknown)', d.p, 'step="0.01" min="0.01" max="0.99" data-k="p"') +
+          cfld('ci_E', 'Target Margin of Error (E, e.g. 0.03 for 3%)', d.E, 'step="0.005" min="0.001" max="0.5" data-k="E"');
       } else {
-        el.innerHTML = `<div class="field"><label>Population SD (&sigma;)</label><input type="number" step="any" min="0.0001" data-k="sigma" value="${d.sigma}"></div>
-          <div class="field"><label>Target Margin of Error (E)</label><input type="number" step="any" min="0.0001" data-k="E" value="${d.E}"></div>`;
+        el.innerHTML = cfld('ci_sigma', 'Population SD (&sigma;)', d.sigma, 'step="any" min="0.0001" data-k="sigma"') +
+          cfld('ci_E', 'Target Margin of Error (E)', d.E, 'step="any" min="0.0001" data-k="E"');
       }
       el.querySelectorAll('input').forEach(inp => {
         inp.addEventListener('input', () => { ciState[m][inp.dataset.k] = parseFloat(inp.value); calcCi(); });
@@ -851,16 +922,7 @@ function fmtMoney2(n) {
       const minX = low - span * 0.45, maxX = high + span * 0.45;
       const toX = v => 40 + ((v - minX) / (maxX - minX)) * 560;
       const lx = toX(low), ex = toX(est), hx = toX(high);
-      svg.innerHTML = `
-        <line x1="40" y1="60" x2="600" y2="60" stroke="#94a3b8" stroke-width="2" />
-        <line x1="${lx}" y1="60" x2="${hx}" y2="60" stroke="#2563eb" stroke-width="7" stroke-linecap="round" />
-        <line x1="${lx}" y1="45" x2="${lx}" y2="75" stroke="#2563eb" stroke-width="3" />
-        <line x1="${hx}" y1="45" x2="${hx}" y2="75" stroke="#2563eb" stroke-width="3" />
-        <circle cx="${ex}" cy="60" r="7" fill="#2563eb" stroke="#fff" stroke-width="2" />
-        <text x="${lx}" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">${fmt(low, 4)}</text>
-        <text x="${ex}" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${fmt(est, 4)}</text>
-        <text x="${hx}" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">${fmt(high, 4)}</text>
-      `;
+      svg.innerHTML = `<line x1="40" y1="60" x2="600" y2="60" stroke="#94a3b8" stroke-width="2" /><line x1="${lx}" y1="60" x2="${hx}" y2="60" stroke="#2563eb" stroke-width="7" stroke-linecap="round" /><line x1="${lx}" y1="45" x2="${lx}" y2="75" stroke="#2563eb" stroke-width="3" /><line x1="${hx}" y1="45" x2="${hx}" y2="75" stroke="#2563eb" stroke-width="3" /><circle cx="${ex}" cy="60" r="7" fill="#2563eb" stroke="#fff" stroke-width="2" /><text x="${lx}" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">${fmt(low, 4)}</text><text x="${ex}" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${fmt(est, 4)}</text><text x="${hx}" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">${fmt(high, 4)}</text>`;
     }
 
     function calcCi() {
@@ -868,10 +930,26 @@ function fmtMoney2(n) {
       const svgBox = document.getElementById('ciSvg').parentElement;
       if (m === 't_ci' || m === 'z_ci' || m === 'p_ci') {
         svgBox.style.display = 'block';
-        let est, se, crit, critName, dfText = '';
-        if (m === 't_ci') { const df = d.n - 1; est = d.xbar; se = d.s / Math.sqrt(d.n); crit = tInv(1 - alpha / 2, df); critName = `t*<sub>${df}</sub>`; dfText = `df = ${df}, `; }
-        else if (m === 'z_ci') { est = d.xbar; se = d.sigma / Math.sqrt(d.n); crit = normalInv(1 - alpha / 2); critName = 'z*'; }
-        else { est = d.x / d.n; se = Math.sqrt((est * (1 - est)) / d.n); crit = normalInv(1 - alpha / 2); critName = 'z*'; }
+        let est, se, crit, critName, dfText = '', seLines = '';
+        if (m === 't_ci') {
+          const df = d.n - 1; est = d.xbar; se = d.s / Math.sqrt(d.n); crit = tInv(1 - alpha / 2, df); critName = `t*<sub>${df}</sub>`; dfText = `df = ${df}, `;
+          seLines = stepLines([
+            ['Formula', `<math><mi>SE</mi><mo>=</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></math>`],
+            ['Plug In & Solve', `<math><mi>SE</mi><mo>=</mo><mfrac><mn>${d.s}</mn><msqrt><mn>${d.n}</mn></msqrt></mfrac><mo>=</mo><mn class="math-result">${fmt(se, 5)}</mn></math>`]
+          ]);
+        } else if (m === 'z_ci') {
+          est = d.xbar; se = d.sigma / Math.sqrt(d.n); crit = normalInv(1 - alpha / 2); critName = 'z*';
+          seLines = stepLines([
+            ['Formula', `<math><mi>SE</mi><mo>=</mo><mfrac><mi>&sigma;</mi><msqrt><mi>n</mi></msqrt></mfrac></math>`],
+            ['Plug In & Solve', `<math><mi>SE</mi><mo>=</mo><mfrac><mn>${d.sigma}</mn><msqrt><mn>${d.n}</mn></msqrt></mfrac><mo>=</mo><mn class="math-result">${fmt(se, 5)}</mn></math>`]
+          ]);
+        } else {
+          est = d.x / d.n; se = Math.sqrt((est * (1 - est)) / d.n); crit = normalInv(1 - alpha / 2); critName = 'z*';
+          seLines = stepLines([
+            ['Sample Proportion', `<math><mover><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>${d.x}</mn><mn>${d.n}</mn></mfrac><mo>=</mo><mn>${fmt(est, 4)}</mn></math>`],
+            ['Plug In & Solve SE', `<math><mi>SE</mi><mo>=</mo><msqrt><mfrac><mrow><mn>${fmt(est, 4)}</mn><mo>(</mo><mn>${fmt(1 - est, 4)}</mn><mo>)</mo></mrow><mn>${d.n}</mn></mfrac></msqrt><mo>=</mo><mn class="math-result">${fmt(se, 5)}</mn></math>`]
+          ]);
+        }
         const me = crit * se, low = est - me, high = est + me;
         document.getElementById('k1Label').textContent = 'Lower Bound'; document.getElementById('k2Label').textContent = 'Point Estimate';
         document.getElementById('k3Label').textContent = 'Upper Bound'; document.getElementById('k4Label').textContent = 'Margin of Error';
@@ -880,17 +958,31 @@ function fmtMoney2(n) {
         document.getElementById('ciBanner').textContent = `${Math.round(conf * 100)}% Confidence Interval: (${fmt(low, 4)}, ${fmt(high, 4)})`;
         drawInterval(low, est, high);
         document.getElementById('ciSteps').innerHTML = `
-          <div class="step-item"><div class="step-title">Step 1: Find the Critical Value</div><div>For ${Math.round(conf * 100)}% confidence (${dfText}&alpha;/2 = ${fmt(alpha / 2, 4)}), ${critName} = <strong>${fmt(crit, 4)}</strong>.</div></div>
-          <div class="step-item"><div class="step-title">Step 2: Calculate Standard Error (SE)</div><div class="math-block">SE = ${fmt(se, 5)}</div></div>
-          <div class="step-item"><div class="step-title">Step 3: Compute Margin of Error (E)</div><div class="math-block">E = ${fmt(crit, 4)} &times; ${fmt(se, 5)} = ${fmt(me, 4)}</div></div>
-          <div class="step-item"><div class="step-title">Step 4: Build &amp; Interpret the Interval</div><div class="math-block">${fmt(est, 4)} &plusmn; ${fmt(me, 4)} &rarr; (${fmt(low, 4)}, ${fmt(high, 4)})</div><div>We are ${Math.round(conf * 100)}% confident that the true population parameter lies between ${fmt(low, 4)} and ${fmt(high, 4)}.</div></div>
+          <div class="step-item"><div class="step-title">Step 1: Find Critical Value</div>${stepLines([['Confidence Level', `${Math.round(conf * 100)}% (${dfText}&alpha;/2 = ${fmt(alpha / 2, 4)}) &rarr; ${critName} = <span class="math-result">${fmt(crit, 4)}</span>`]])}</div>
+          <div class="step-item"><div class="step-title">Step 2: Calculate Standard Error (SE)</div>${seLines}</div>
+          <div class="step-item"><div class="step-title">Step 3: Compute Margin of Error (E)</div>${stepLines([['Multiply Critical &times; SE', `${fmt(crit, 4)} &times; ${fmt(se, 5)} = <span class="math-result">${fmt(me, 4)}</span>`]])}</div>
+          <div class="step-item"><div class="step-title">Step 4: Build &amp; Interpret the Interval</div>${stepLines([['Lower &amp; Upper Bounds', `${fmt(est, 4)} &minus; ${fmt(me, 4)} = ${fmt(low, 4)} &nbsp;|&nbsp; ${fmt(est, 4)} + ${fmt(me, 4)} = ${fmt(high, 4)}`], ['Interpretation', `We are ${Math.round(conf * 100)}% confident that the true parameter lies between <strong class="math-result">${fmt(low, 4)} and ${fmt(high, 4)}</strong>.`]])}</div>
         `;
       } else {
         svgBox.style.display = 'none';
         const z = normalInv(1 - alpha / 2);
-        let rawN, formulaHtml;
-        if (m === 'n_prop') { rawN = (z * z * d.p * (1 - d.p)) / (d.E * d.E); formulaHtml = `n = (z*&sup2; &middot; p&#770;(1 - p&#770;)) / E&sup2; = (${fmt(z, 4)}&sup2; &middot; ${d.p} &middot; ${fmt(1 - d.p, 4)}) / ${d.E}&sup2; = ${fmt(rawN, 2)}`; }
-        else { rawN = Math.pow((z * d.sigma) / d.E, 2); formulaHtml = `n = (z* &middot; &sigma; / E)&sup2; = (${fmt(z, 4)} &middot; ${d.sigma} / ${d.E})&sup2; = ${fmt(rawN, 2)}`; }
+        let rawN, step2Lines;
+        if (m === 'n_prop') {
+          const num = z * z * d.p * (1 - d.p), den = d.E * d.E;
+          rawN = num / den;
+          step2Lines = stepLines([
+            ['Formula', `<math><mi>n</mi><mo>=</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup><mo>&sdot;</mo><mover><mi>p</mi><mo>^</mo></mover><mo>(</mo><mn>1</mn><mo>&minus;</mo><mover><mi>p</mi><mo>^</mo></mover><mo>)</mo></mrow><msup><mi>E</mi><mn>2</mn></msup></mfrac></math>`],
+            ['Plug In Values', `<math><mi>n</mi><mo>=</mo><mfrac><mrow><msup><mn>${fmt(z, 4)}</mn><mn>2</mn></msup><mo>&sdot;</mo><mn>${d.p}</mn><mo>&sdot;</mo><mn>${fmt(1 - d.p, 4)}</mn></mrow><msup><mn>${d.E}</mn><mn>2</mn></msup></mfrac></math>`],
+            ['Numerator & Denominator', `<math><mi>n</mi><mo>=</mo><mfrac><mn>${fmt(num, 5)}</mn><mn>${fmt(den, 6)}</mn></mfrac><mo>=</mo><mn class="math-result">${fmt(rawN, 2)}</mn></math>`]
+          ]);
+        } else {
+          const num = z * d.sigma, ratio = num / d.E;
+          rawN = ratio * ratio;
+          step2Lines = stepLines([
+            ['Formula', `<math><mi>n</mi><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>z</mi><mo>&sdot;</mo><mi>&sigma;</mi></mrow><mi>E</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></math>`],
+            ['Plug In Values', `<math><mi>n</mi><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>${fmt(z, 4)}</mn><mo>&sdot;</mo><mn>${d.sigma}</mn></mrow><mn>${d.E}</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mn>${fmt(ratio, 4)}</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn class="math-result">${fmt(rawN, 2)}</mn></math>`]
+          ]);
+        }
         const finalN = Math.ceil(rawN);
         document.getElementById('k1Label').textContent = 'Minimum Sample Size'; document.getElementById('k2Label').textContent = 'Unrounded n';
         document.getElementById('k3Label').textContent = 'Critical z*'; document.getElementById('k4Label').textContent = 'Target Error (E)';
@@ -898,9 +990,9 @@ function fmtMoney2(n) {
         document.getElementById('k3Val').textContent = fmt(z, 3); document.getElementById('k4Val').textContent = d.E;
         document.getElementById('ciBanner').textContent = `Minimum Required Sample Size: n = ${finalN}`;
         document.getElementById('ciSteps').innerHTML = `
-          <div class="step-item"><div class="step-title">Step 1: Find Critical Value z*</div><div>For ${Math.round(conf * 100)}% confidence, z* = <strong>${fmt(z, 4)}</strong>.</div></div>
-          <div class="step-item"><div class="step-title">Step 2: Plug Into Sample Size Formula</div><div class="math-block">${formulaHtml}</div></div>
-          <div class="step-item"><div class="step-title">Step 3: Round Up to Next Whole Integer</div><div>Always round up so the margin of error stays &le; ${d.E}: <strong>n = ${finalN}</strong>.</div></div>
+          <div class="step-item"><div class="step-title">Step 1: Find Critical Value z*</div>${stepLines([['Confidence Level', `${Math.round(conf * 100)}% &rarr; z* = <span class="math-result">${fmt(z, 4)}</span>`]])}</div>
+          <div class="step-item"><div class="step-title">Step 2: Plug Into Sample Size Formula</div>${step2Lines}</div>
+          <div class="step-item"><div class="step-title">Step 3: Round Up to Next Whole Integer</div>${stepLines([['Minimum Sample Size', `Round ${fmt(rawN, 2)} up so error stays &le; ${d.E}: <span class="math-result">n = ${finalN}</span>`]])}</div>
         `;
       }
     }

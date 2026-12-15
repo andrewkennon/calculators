@@ -19,22 +19,19 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
   --surface: #ffffff;
   --surface-alt: #f8fafc;
-  --surface-elevated: #ffffff;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --text: #0f172a;
   --text-muted: #475569;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: rgba(37, 99, 235, 0.1);
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.1);
-  --amber: #d97706;
-  --purple: #7c3aed;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.1);
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.1);
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
@@ -49,19 +46,18 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
   --surface: #111827;
   --surface-alt: #1e293b;
-  --surface-elevated: #162032;
   --border: #1f2937;
   --border-strong: #334155;
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-soft: rgba(59, 130, 246, 0.16);
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --danger: #f87171;
+  --text-muted: #cbd5e1;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --danger: #fca5a5;
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --success: #4ade80;
+  --success: #86efac;
   --success-soft: rgba(74, 222, 128, 0.15);
   --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.55);
@@ -84,6 +80,27 @@ body {
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* WCAG Skip Link & Focus Rings */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .container {
   max-width: 1180px;
   margin: 0 auto;
@@ -92,7 +109,7 @@ a:hover { text-decoration: underline; }
 
 /* Header */
 .site-header {
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -120,17 +137,15 @@ a:hover { text-decoration: underline; }
   gap: 0.6rem;
   letter-spacing: -0.02em;
 }
-
 .brand:hover { text-decoration: none; }
 
 .brand-badge {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #2563eb, #0d9488);
   color: #fff;
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
   border-radius: 8px;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
 .nav-right {
@@ -163,20 +178,18 @@ a:hover { text-decoration: underline; }
 }
 
 .theme-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   color: var(--text);
   border-radius: 8px;
-  padding: 0.4rem 0.65rem;
+  padding: 0.4rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 /* Hero */
-.hero {
-  padding: 2.25rem 0 1.5rem;
-}
+.hero { padding: 2.25rem 0 1.5rem; }
 
 .hero-pill {
   display: inline-flex;
@@ -275,11 +288,7 @@ a:hover { text-decoration: underline; }
   color: var(--primary);
   margin-bottom: 0.5rem;
 }
-
-.tag.finance {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
+.tag.finance { background: var(--accent-soft); color: var(--accent); }
 
 /* Segmented Tabs */
 .tabs {
@@ -309,7 +318,7 @@ a:hover { text-decoration: underline; }
 .tab-btn.active {
   background: var(--surface);
   color: var(--primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
 }
 
 /* Inputs & Sliders */
@@ -324,9 +333,16 @@ a:hover { text-decoration: underline; }
 
 .field label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.field small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
 }
 
 .field-val {
@@ -338,6 +354,7 @@ a:hover { text-decoration: underline; }
 
 .field input[type="number"],
 .field input[type="text"],
+.field input[type="date"],
 .field select,
 .field textarea {
   width: 100%;
@@ -348,15 +365,12 @@ a:hover { text-decoration: underline; }
   font-family: inherit;
   background: var(--surface-alt);
   color: var(--text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
   background: var(--surface);
 }
 
@@ -386,22 +400,16 @@ input[type="range"] {
   background: var(--surface-alt);
   color: var(--text);
   cursor: pointer;
-  transition: all 0.15s ease;
 }
-
 .btn:hover { background: var(--border); text-decoration: none; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25);
 }
-
-.btn-primary:hover {
-  filter: brightness(1.08);
-  text-decoration: none;
-}
+.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
 
 /* KPIs & Verdict */
 .kpi-row {
@@ -440,14 +448,10 @@ input[type="range"] {
   font-weight: 600;
   margin-bottom: 1.1rem;
   font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
 }
-
-.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
-.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
-.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
 
 /* Stacked Breakdown Bar */
 .stack-bar {
@@ -463,7 +467,7 @@ input[type="range"] {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
@@ -484,44 +488,65 @@ input[type="range"] {
   background: var(--surface-alt);
   margin-bottom: 1rem;
 }
+.chart-box svg { width: 100%; height: auto; display: block; }
 
-.chart-box svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Worked Steps */
+/* Accessible Step-by-Step Math Formatting */
 .steps-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .step-item {
   border: 1px solid var(--border);
   border-left: 4px solid var(--primary);
   border-radius: 12px;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.15rem;
   background: var(--surface-alt);
 }
 
 .step-title {
   font-weight: 700;
-  font-size: 0.92rem;
-  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
   color: var(--primary);
 }
 
-.math-block {
-  font-family: var(--mono);
+.math-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.math-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 0.65rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 8px;
-  font-size: 0.85rem;
   overflow-x: auto;
-  margin: 0.4rem 0;
+}
+
+.math-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+math {
+  font-size: 1.05rem;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  color: var(--text);
+}
+
+.math-result {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
 }
 
 /* Tables */
@@ -544,11 +569,10 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   color: var(--text-muted);
   font-size: 0.85rem;
 }
-
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
 @media print {
-  .site-header, .no-print, .site-footer { display: none !important; }
+  .site-header, .no-print, .site-footer, .skip-link { display: none !important; }
   .calc-grid { grid-template-columns: 1fr; }
   .card { box-shadow: none; border: 1px solid #ccc; }
 }
@@ -583,7 +607,7 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="hero">
       <div class="hero-pill">Finance &middot; Interactive Web App</div>
       <h1>Student Loan &amp; Debt Payoff Calculator</h1>
@@ -596,14 +620,14 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
         <div class="field">
           <div class="field-head"><label for="loanBal">Current Balance</label><span class="field-val" id="vBal">$28,500</span></div>
           <input id="loanBal" type="number" step="500" min="1" value="28500">
-          <input id="loanBalRange" type="range" min="1000" max="150000" step="500" value="28500">
+          <input id="loanBalRange" type="range" min="1000" max="150000" step="500" value="28500" aria-label="Current Balance slider">
         </div>
         <div class="field"><label for="loanApr">Annual Interest Rate (APR %)</label><input id="loanApr" type="number" step="0.1" min="0" value="6.2"></div>
         <div class="field"><label for="loanPay">Current Monthly Payment ($)</label><input id="loanPay" type="number" step="10" min="1" value="320"></div>
         <div class="field">
           <div class="field-head"><label for="loanExtra">Extra Monthly Payment</label><span class="field-val" id="vExtra">+$100/mo</span></div>
           <input id="loanExtra" type="number" step="10" min="0" value="100">
-          <input id="loanExtraRange" type="range" min="0" max="1000" step="10" value="100">
+          <input id="loanExtraRange" type="range" min="0" max="1000" step="10" value="100" aria-label="Extra Monthly Payment slider">
         </div>
       </div>
 
@@ -644,25 +668,64 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
-      <span><a href="/">All Calculators</a></span>
+      <span><a href="/">All Calculators</a> &middot; <a href="/privacy-disclosure">Privacy &amp; Disclosure</a></span>
     </div>
   </footer>
 
   <script>
-// Shared UI theme toggle + statistical & financial math utilities
+// Shared accessible UI helpers (theme toggle, ARIA tabs, live regions) + math utilities
 
-(function initTheme() {
+(function initAccessibleUI() {
   const saved = localStorage.getItem('ak_theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
+
   window.addEventListener('DOMContentLoaded', () => {
+    // 1. Add Skip to Main Content link automatically if not present
+    if (!document.querySelector('.skip-link')) {
+      const main = document.querySelector('main');
+      if (main) {
+        if (!main.id) main.id = 'main-content';
+        const skip = document.createElement('a');
+        skip.href = `#${main.id}`;
+        skip.className = 'skip-link';
+        skip.textContent = 'Skip to main content';
+        document.body.prepend(skip);
+      }
+    }
+
+    // 2. Theme toggle with aria-pressed
     const btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    btn.textContent = saved === 'dark' ? 'Light Mode' : 'Dark Mode';
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('ak_theme', next);
-      btn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    if (btn) {
+      const syncBtn = t => {
+        btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      };
+      syncBtn(saved);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ak_theme', next);
+        syncBtn(next);
+      });
+    }
+
+    // 3. Sync ARIA role="tab" & aria-selected on all tablists
+    document.querySelectorAll('.tabs').forEach(tablist => {
+      tablist.setAttribute('role', 'tablist');
+      const syncTabs = () => {
+        tablist.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        });
+      };
+      syncTabs();
+      tablist.addEventListener('click', () => setTimeout(syncTabs, 0));
+    });
+
+    // 4. Add aria-live="polite" to verdict banners
+    document.querySelectorAll('.verdict').forEach(v => {
+      v.setAttribute('aria-live', 'polite');
+      v.setAttribute('role', 'status');
     });
   });
 })();
@@ -802,6 +865,13 @@ function fmtMoney2(n) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 }
 
+// Helper to render accessible multi-line MathML step blocks
+function stepLines(lines) {
+  return `<div class="math-lines">${lines.map(([tag, html]) =>
+    `<div class="math-line"><span class="math-tag">${tag}</span><div>${html}</div></div>`
+  ).join('')}</div>`;
+}
+
 </script>
   <script>
     function simLoan(bal, apr, pay) {
@@ -825,18 +895,12 @@ function fmtMoney2(n) {
       const W = 640, H = 210, padL = 55, padR = 20, padT = 18, padB = 30;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const maxM = Math.max(pBase.length - 1, 1), maxB = Math.max(pBase[0], 1);
-      const toX = i => padL + (i / maxM) * plotW;
-      const toY = v => padT + plotH - (v / maxB) * plotH;
+      const toX = i => padL + (i / maxM) * plotW, toY = v => padT + plotH - (v / maxB) * plotH;
       const pathFor = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${toX(i)} ${toY(v)}`).join(' ');
       const fastPath = pathFor(pFast);
       const areaPath = `${fastPath} L ${toX(pFast.length - 1)} ${padT + plotH} L ${toX(0)} ${padT + plotH} Z`;
       svg.innerHTML = `
-        <defs>
-          <linearGradient id="loanGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="loanGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/><stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/></linearGradient></defs>
         <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" />
         <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#94a3b8" />
         <path d="${areaPath}" fill="url(#loanGrad)" />
@@ -854,11 +918,12 @@ function fmtMoney2(n) {
       const apr = +document.getElementById('loanApr').value || 0;
       const pay = +document.getElementById('loanPay').value || 0;
       const extra = +document.getElementById('loanExtra').value || 0;
+      const totPay = pay + extra;
       document.getElementById('vBal').textContent = fmtMoney(bal);
       document.getElementById('vExtra').textContent = `+${fmtMoney(extra)}/mo`;
 
       const r = apr / 100 / 12, firstInt = bal * r;
-      const base = simLoan(bal, apr, pay), fast = simLoan(bal, apr, pay + extra);
+      const base = simLoan(bal, apr, pay), fast = simLoan(bal, apr, totPay);
       const banner = document.getElementById('loanBanner');
       if (!base.ok || !fast.ok) {
         banner.className = 'verdict reject';
@@ -873,10 +938,34 @@ function fmtMoney2(n) {
       document.getElementById('lInt').textContent = fmtMoney(fast.totalInt);
       document.getElementById('lSavedInt').textContent = fmtMoney(savedInt);
       drawLoanChart(base.pts, fast.pts);
+
+      const ratio = (r * bal) / totPay;
+      const numLn = r === 0 ? bal / totPay : -Math.log(1 - ratio);
+      const denLn = r === 0 ? 1 : Math.log(1 + r);
+      const exactMo = r === 0 ? bal / totPay : numLn / denLn;
+
       document.getElementById('loanSteps').innerHTML = `
-        <div class="step-item"><div class="step-title">Step 1: Monthly Interest Rate</div><div class="math-block">r = ${apr}% / 12 = ${fmt(r, 6)}</div></div>
-        <div class="step-item"><div class="step-title">Step 2: Month 1 Interest vs. Principal</div><div class="math-block">Month 1 Interest = ${fmtMoney(bal)} &times; ${fmt(r, 6)} = ${fmtMoney2(firstInt)}<br>Month 1 Principal Reduction = ${fmtMoney2(pay + extra)} - ${fmtMoney2(firstInt)} = <strong>${fmtMoney2(pay + extra - firstInt)}</strong></div></div>
-        <div class="step-item"><div class="step-title">Step 3: Payoff Formula</div><div class="math-block">N = -ln(1 - (r &middot; B) / P) / ln(1 + r) = <strong>${fast.months} months</strong></div></div>
+        <div class="step-item">
+          <div class="step-title">Step 1: Monthly Interest Rate (r)</div>
+          ${stepLines([
+            ['Formula & Result', `<math><mi>r</mi><mo>=</mo><mfrac><mrow><mn>${fmt(apr / 100, 4)}</mn></mrow><mn>12</mn></mfrac><mo>=</mo><mn class="math-result">${fmt(r, 6)}</mn></math>`]
+          ])}
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 2: Month 1 Interest vs. Principal Reduction</div>
+          ${stepLines([
+            ['Month 1 Interest', `${fmtMoney(bal)} &times; ${fmt(r, 6)} = ${fmtMoney2(firstInt)}`],
+            ['Month 1 Principal Paid', `${fmtMoney2(totPay)} &minus; ${fmtMoney2(firstInt)} = <span class="math-result">${fmtMoney2(totPay - firstInt)}</span>`]
+          ])}
+        </div>
+        <div class="step-item">
+          <div class="step-title">Step 3: Exact Payoff Time (N)</div>
+          ${stepLines([
+            ['Formula', `<math><mi>N</mi><mo>=</mo><mfrac><mrow><mo>&minus;</mo><mi>ln</mi><mo>(</mo><mn>1</mn><mo>&minus;</mo><mfrac><mrow><mi>r</mi><mo>&sdot;</mo><mi>B</mi></mrow><mi>P</mi></mfrac><mo>)</mo></mrow><mrow><mi>ln</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow></mfrac></math>`],
+            ['Plug In Values', `<math><mi>N</mi><mo>=</mo><mfrac><mrow><mo>&minus;</mo><mi>ln</mi><mo>(</mo><mn>1</mn><mo>&minus;</mo><mn>${fmt(ratio, 5)}</mn><mo>)</mo></mrow><mrow><mi>ln</mi><mo>(</mo><mn>${fmt(1 + r, 6)}</mn><mo>)</mo></mrow></mfrac></math>`],
+            ['Evaluate & Round Up', `<math><mi>N</mi><mo>=</mo><mfrac><mn>${fmt(numLn, 5)}</mn><mn>${fmt(denLn, 6)}</mn></mfrac><mo>=</mo><mn>${fmt(exactMo, 2)}</mn><mo>&rarr;</mo><mn class="math-result">${fast.months} months</mn></math>`]
+          ])}
+        </div>
       `;
     }
 

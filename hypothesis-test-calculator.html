@@ -19,22 +19,19 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
   --surface: #ffffff;
   --surface-alt: #f8fafc;
-  --surface-elevated: #ffffff;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --text: #0f172a;
   --text-muted: #475569;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: rgba(37, 99, 235, 0.1);
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.1);
-  --amber: #d97706;
-  --purple: #7c3aed;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.1);
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.1);
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
@@ -49,19 +46,18 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
   --surface: #111827;
   --surface-alt: #1e293b;
-  --surface-elevated: #162032;
   --border: #1f2937;
   --border-strong: #334155;
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-soft: rgba(59, 130, 246, 0.16);
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --danger: #f87171;
+  --text-muted: #cbd5e1;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --danger: #fca5a5;
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --success: #4ade80;
+  --success: #86efac;
   --success-soft: rgba(74, 222, 128, 0.15);
   --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.55);
@@ -84,6 +80,27 @@ body {
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* WCAG Skip Link & Focus Rings */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .container {
   max-width: 1180px;
   margin: 0 auto;
@@ -92,7 +109,7 @@ a:hover { text-decoration: underline; }
 
 /* Header */
 .site-header {
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -120,17 +137,15 @@ a:hover { text-decoration: underline; }
   gap: 0.6rem;
   letter-spacing: -0.02em;
 }
-
 .brand:hover { text-decoration: none; }
 
 .brand-badge {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #2563eb, #0d9488);
   color: #fff;
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
   border-radius: 8px;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
 .nav-right {
@@ -163,20 +178,18 @@ a:hover { text-decoration: underline; }
 }
 
 .theme-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   color: var(--text);
   border-radius: 8px;
-  padding: 0.4rem 0.65rem;
+  padding: 0.4rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 /* Hero */
-.hero {
-  padding: 2.25rem 0 1.5rem;
-}
+.hero { padding: 2.25rem 0 1.5rem; }
 
 .hero-pill {
   display: inline-flex;
@@ -275,11 +288,7 @@ a:hover { text-decoration: underline; }
   color: var(--primary);
   margin-bottom: 0.5rem;
 }
-
-.tag.finance {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
+.tag.finance { background: var(--accent-soft); color: var(--accent); }
 
 /* Segmented Tabs */
 .tabs {
@@ -309,7 +318,7 @@ a:hover { text-decoration: underline; }
 .tab-btn.active {
   background: var(--surface);
   color: var(--primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
 }
 
 /* Inputs & Sliders */
@@ -324,9 +333,16 @@ a:hover { text-decoration: underline; }
 
 .field label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.field small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
 }
 
 .field-val {
@@ -338,6 +354,7 @@ a:hover { text-decoration: underline; }
 
 .field input[type="number"],
 .field input[type="text"],
+.field input[type="date"],
 .field select,
 .field textarea {
   width: 100%;
@@ -348,15 +365,12 @@ a:hover { text-decoration: underline; }
   font-family: inherit;
   background: var(--surface-alt);
   color: var(--text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
   background: var(--surface);
 }
 
@@ -386,22 +400,16 @@ input[type="range"] {
   background: var(--surface-alt);
   color: var(--text);
   cursor: pointer;
-  transition: all 0.15s ease;
 }
-
 .btn:hover { background: var(--border); text-decoration: none; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25);
 }
-
-.btn-primary:hover {
-  filter: brightness(1.08);
-  text-decoration: none;
-}
+.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
 
 /* KPIs & Verdict */
 .kpi-row {
@@ -440,14 +448,10 @@ input[type="range"] {
   font-weight: 600;
   margin-bottom: 1.1rem;
   font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
 }
-
-.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
-.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
-.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
 
 /* Stacked Breakdown Bar */
 .stack-bar {
@@ -463,7 +467,7 @@ input[type="range"] {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
@@ -484,44 +488,65 @@ input[type="range"] {
   background: var(--surface-alt);
   margin-bottom: 1rem;
 }
+.chart-box svg { width: 100%; height: auto; display: block; }
 
-.chart-box svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Worked Steps */
+/* Accessible Step-by-Step Math Formatting */
 .steps-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .step-item {
   border: 1px solid var(--border);
   border-left: 4px solid var(--primary);
   border-radius: 12px;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.15rem;
   background: var(--surface-alt);
 }
 
 .step-title {
   font-weight: 700;
-  font-size: 0.92rem;
-  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
   color: var(--primary);
 }
 
-.math-block {
-  font-family: var(--mono);
+.math-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.math-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 0.65rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 8px;
-  font-size: 0.85rem;
   overflow-x: auto;
-  margin: 0.4rem 0;
+}
+
+.math-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+math {
+  font-size: 1.05rem;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  color: var(--text);
+}
+
+.math-result {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
 }
 
 /* Tables */
@@ -544,11 +569,10 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   color: var(--text-muted);
   font-size: 0.85rem;
 }
-
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
 @media print {
-  .site-header, .no-print, .site-footer { display: none !important; }
+  .site-header, .no-print, .site-footer, .skip-link { display: none !important; }
   .calc-grid { grid-template-columns: 1fr; }
   .card { box-shadow: none; border: 1px solid #ccc; }
 }
@@ -565,30 +589,6 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "When do I use a Z-test vs. a t-test?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Use a 1-sample Z-test when the population standard deviation (sigma) is known. Use a 1-sample t-test when sigma is unknown and you only have the sample standard deviation (s)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do you decide whether to reject the null hypothesis?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Compare the p-value to your significance level alpha. If p is less than or equal to alpha (for example, p <= 0.05), reject H0. If p > alpha, fail to reject H0."
-        }
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
   <header class="site-header">
@@ -598,16 +598,16 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
         <nav class="nav-links" aria-label="Main navigation">
           <a class="active" href="/hypothesis-test-calculator">Hypothesis Test</a>
           <a href="/confidence-interval-calculator">Confidence Interval</a>
-          <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
-          <a href="/loan-payoff-calculator">Loan Payoff</a>
-          <a href="/compound-interest-calculator">Compound Interest</a>
+          <a href="/chi-square-calculator">Chi-Square</a>
+          <a href="/normal-distribution-calculator">Normal / Z</a>
+          <a href="/mortgage-calculator">Mortgage</a>
         </nav>
         <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="hero">
       <div class="hero-pill">Statistics &middot; Interactive Visualizer</div>
       <h1>Hypothesis Test &amp; P-Value Visualizer</h1>
@@ -628,15 +628,15 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
         </div>
 
         <div class="tabs" role="tablist" aria-label="Hypothesis test type">
-          <button class="tab-btn active" data-test="z1">1-Sample Z</button>
-          <button class="tab-btn" data-test="t1">1-Sample t</button>
-          <button class="tab-btn" data-test="p1">1-Prop Z</button>
-          <button class="tab-btn" data-test="t2">2-Sample t</button>
+          <button class="tab-btn active" data-test="z1" type="button">1-Sample Z</button>
+          <button class="tab-btn" data-test="t1" type="button">1-Sample t</button>
+          <button class="tab-btn" data-test="p1" type="button">1-Prop Z</button>
+          <button class="tab-btn" data-test="t2" type="button">2-Sample t</button>
         </div>
 
         <div id="dataModeWrap" class="field">
-          <label>Data Input Mode</label>
-          <div class="tabs" style="margin-bottom:0;">
+          <span style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;">Data Input Mode</span>
+          <div class="tabs" style="margin-bottom:0;" role="tablist" aria-label="Data input mode">
             <button class="tab-btn active" id="modeSummaryBtn" type="button">Summary Stats</button>
             <button class="tab-btn" id="modeRawBtn" type="button">Paste Raw Data</button>
           </div>
@@ -695,15 +695,11 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
       <h2>How to Interpret Hypothesis Tests &amp; P-Values</h2>
       <div class="faq-item">
         <h3>1. When should I use a Z-test vs. a t-test?</h3>
-        <p>Use a <strong>1-sample Z-test</strong> when the true population standard deviation (&sigma;) is known. In real-world problems and most intro statistics exams, &sigma; is unknown and you are given the sample standard deviation (s), so use a <strong>1-sample t-test</strong>.</p>
+        <p>Use a <strong>1-sample Z-test</strong> when the true population standard deviation (&sigma;) is known. In most intro statistics problems, &sigma; is unknown and you are given the sample standard deviation (s), so use a <strong>1-sample t-test</strong>.</p>
       </div>
       <div class="faq-item">
         <h3>2. What does the p-value actually mean?</h3>
-        <p>The p-value is the probability of observing a sample statistic at least as extreme as yours, assuming the null hypothesis (H<sub>0</sub>) is true. A small p-value (p &le; &alpha;) provides evidence against H<sub>0</sub>.</p>
-      </div>
-      <div class="faq-item">
-        <h3>3. Why does this 2-sample t-test use Welch's degrees of freedom?</h3>
-        <p>Welch's unpooled t-test does not assume the two populations have equal variances, making it safer and more accurate in practice than the pooled-variance t-test.</p>
+        <p>The p-value is the probability of observing a sample statistic at least as extreme as yours, assuming the null hypothesis (H<sub>0</sub>) is true.</p>
       </div>
     </section>
   </main>
@@ -711,25 +707,64 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
-      <span><a href="/">All Calculators</a></span>
+      <span><a href="/">All Calculators</a> &middot; <a href="/privacy-disclosure">Privacy &amp; Disclosure</a></span>
     </div>
   </footer>
 
   <script>
-// Shared UI theme toggle + statistical & financial math utilities
+// Shared accessible UI helpers (theme toggle, ARIA tabs, live regions) + math utilities
 
-(function initTheme() {
+(function initAccessibleUI() {
   const saved = localStorage.getItem('ak_theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
+
   window.addEventListener('DOMContentLoaded', () => {
+    // 1. Add Skip to Main Content link automatically if not present
+    if (!document.querySelector('.skip-link')) {
+      const main = document.querySelector('main');
+      if (main) {
+        if (!main.id) main.id = 'main-content';
+        const skip = document.createElement('a');
+        skip.href = `#${main.id}`;
+        skip.className = 'skip-link';
+        skip.textContent = 'Skip to main content';
+        document.body.prepend(skip);
+      }
+    }
+
+    // 2. Theme toggle with aria-pressed
     const btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    btn.textContent = saved === 'dark' ? 'Light Mode' : 'Dark Mode';
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('ak_theme', next);
-      btn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    if (btn) {
+      const syncBtn = t => {
+        btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      };
+      syncBtn(saved);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ak_theme', next);
+        syncBtn(next);
+      });
+    }
+
+    // 3. Sync ARIA role="tab" & aria-selected on all tablists
+    document.querySelectorAll('.tabs').forEach(tablist => {
+      tablist.setAttribute('role', 'tablist');
+      const syncTabs = () => {
+        tablist.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        });
+      };
+      syncTabs();
+      tablist.addEventListener('click', () => setTimeout(syncTabs, 0));
+    });
+
+    // 4. Add aria-live="polite" to verdict banners
+    document.querySelectorAll('.verdict').forEach(v => {
+      v.setAttribute('aria-live', 'polite');
+      v.setAttribute('role', 'status');
     });
   });
 })();
@@ -869,6 +904,13 @@ function fmtMoney2(n) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 }
 
+// Helper to render accessible multi-line MathML step blocks
+function stepLines(lines) {
+  return `<div class="math-lines">${lines.map(([tag, html]) =>
+    `<div class="math-line"><span class="math-tag">${tag}</span><div>${html}</div></div>`
+  ).join('')}</div>`;
+}
+
 </script>
   <script>
     const state = {
@@ -881,6 +923,10 @@ function fmtMoney2(n) {
     };
     let lastConclusion = '';
 
+    function fld(id, label, type, val, attrs = '') {
+      return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" ${attrs} value="${val}"></div>`;
+    }
+
     function renderInputs() {
       const wrap = document.getElementById('inputsContainer');
       const modeWrap = document.getElementById('dataModeWrap');
@@ -888,51 +934,29 @@ function fmtMoney2(n) {
 
       if (state.test === 'z1') {
         const d = state.z1;
-        wrap.innerHTML = `
-          <div class="field"><label>Null Mean (&mu;<sub>0</sub>)</label><input type="number" step="any" data-k="mu0" value="${d.mu0}"></div>
-          ${state.mode === 'summary' ? `
-            <div class="row-2">
-              <div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
-              <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
-            </div>` : `
-            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>`}
-          <div class="field"><label>Known Population SD (&sigma;)</label><input type="number" step="any" min="0.0001" data-k="sigma" value="${d.sigma}"></div>`;
+        wrap.innerHTML = fld('inp_mu0', 'Null Mean (&mu;<sub>0</sub>)', 'number', d.mu0, 'step="any" data-k="mu0"') +
+          (state.mode === 'summary'
+            ? `<div class="row-2">${fld('inp_xbar', 'Sample Mean (x&#772;)', 'number', d.xbar, 'step="any" data-k="xbar"')}${fld('inp_n', 'Sample Size (n)', 'number', d.n, 'step="1" min="2" data-k="n"')}</div>`
+            : `<div class="field"><label for="inp_raw">Raw Sample Data (comma or space separated)</label><textarea id="inp_raw" rows="3" data-k="raw">${d.raw}</textarea></div>`) +
+          fld('inp_sigma', 'Known Population SD (&sigma;)', 'number', d.sigma, 'step="any" min="0.0001" data-k="sigma"');
       } else if (state.test === 't1') {
         const d = state.t1;
-        wrap.innerHTML = `
-          <div class="field"><label>Null Mean (&mu;<sub>0</sub>)</label><input type="number" step="any" data-k="mu0" value="${d.mu0}"></div>
-          ${state.mode === 'summary' ? `
-            <div class="row-2">
-              <div class="field"><label>Sample Mean (x&#772;)</label><input type="number" step="any" data-k="xbar" value="${d.xbar}"></div>
-              <div class="field"><label>Sample SD (s)</label><input type="number" step="any" min="0.0001" data-k="s" value="${d.s}"></div>
-            </div>
-            <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>` : `
-            <div class="field"><label>Raw Sample Data (comma or space separated)</label><textarea rows="3" data-k="raw">${d.raw}</textarea></div>`}`;
+        wrap.innerHTML = fld('inp_mu0', 'Null Mean (&mu;<sub>0</sub>)', 'number', d.mu0, 'step="any" data-k="mu0"') +
+          (state.mode === 'summary'
+            ? `<div class="row-2">${fld('inp_xbar', 'Sample Mean (x&#772;)', 'number', d.xbar, 'step="any" data-k="xbar"')}${fld('inp_s', 'Sample SD (s)', 'number', d.s, 'step="any" min="0.0001" data-k="s"')}</div>${fld('inp_n', 'Sample Size (n)', 'number', d.n, 'step="1" min="2" data-k="n"')}`
+            : `<div class="field"><label for="inp_raw">Raw Sample Data (comma or space separated)</label><textarea id="inp_raw" rows="3" data-k="raw">${d.raw}</textarea></div>`);
       } else if (state.test === 'p1') {
         const d = state.p1;
-        wrap.innerHTML = `
-          <div class="field"><label>Null Proportion (p<sub>0</sub>, between 0 and 1)</label><input type="number" step="0.01" min="0.01" max="0.99" data-k="p0" value="${d.p0}"></div>
-          <div class="row-2">
-            <div class="field"><label>Successes (x)</label><input type="number" step="1" min="0" data-k="x" value="${d.x}"></div>
-            <div class="field"><label>Sample Size (n)</label><input type="number" step="1" min="2" data-k="n" value="${d.n}"></div>
-          </div>`;
+        wrap.innerHTML = fld('inp_p0', 'Null Proportion (p<sub>0</sub>, 0 to 1)', 'number', d.p0, 'step="0.01" min="0.01" max="0.99" data-k="p0"') +
+          `<div class="row-2">${fld('inp_x', 'Successes (x)', 'number', d.x, 'step="1" min="0" data-k="x"')}${fld('inp_n', 'Sample Size (n)', 'number', d.n, 'step="1" min="2" data-k="n"')}</div>`;
       } else {
         const d = state.t2;
-        wrap.innerHTML = state.mode === 'summary' ? `
-          <div class="row-2">
-            <div class="field"><label>Group 1 Mean (x&#772;<sub>1</sub>)</label><input type="number" step="any" data-k="xbar1" value="${d.xbar1}"></div>
-            <div class="field"><label>Group 2 Mean (x&#772;<sub>2</sub>)</label><input type="number" step="any" data-k="xbar2" value="${d.xbar2}"></div>
-          </div>
-          <div class="row-2">
-            <div class="field"><label>Group 1 SD (s<sub>1</sub>)</label><input type="number" step="any" min="0.0001" data-k="s1" value="${d.s1}"></div>
-            <div class="field"><label>Group 2 SD (s<sub>2</sub>)</label><input type="number" step="any" min="0.0001" data-k="s2" value="${d.s2}"></div>
-          </div>
-          <div class="row-2">
-            <div class="field"><label>Group 1 Size (n<sub>1</sub>)</label><input type="number" step="1" min="2" data-k="n1" value="${d.n1}"></div>
-            <div class="field"><label>Group 2 Size (n<sub>2</sub>)</label><input type="number" step="1" min="2" data-k="n2" value="${d.n2}"></div>
-          </div>` : `
-          <div class="field"><label>Group 1 Raw Data</label><textarea rows="2" data-k="raw1">${d.raw1}</textarea></div>
-          <div class="field"><label>Group 2 Raw Data</label><textarea rows="2" data-k="raw2">${d.raw2}</textarea></div>`;
+        wrap.innerHTML = state.mode === 'summary'
+          ? `<div class="row-2">${fld('inp_m1', 'Group 1 Mean (x&#772;<sub>1</sub>)', 'number', d.xbar1, 'step="any" data-k="xbar1"')}${fld('inp_m2', 'Group 2 Mean (x&#772;<sub>2</sub>)', 'number', d.xbar2, 'step="any" data-k="xbar2"')}</div>
+             <div class="row-2">${fld('inp_s1', 'Group 1 SD (s<sub>1</sub>)', 'number', d.s1, 'step="any" min="0.0001" data-k="s1"')}${fld('inp_s2', 'Group 2 SD (s<sub>2</sub>)', 'number', d.s2, 'step="any" min="0.0001" data-k="s2"')}</div>
+             <div class="row-2">${fld('inp_n1', 'Group 1 Size (n<sub>1</sub>)', 'number', d.n1, 'step="1" min="2" data-k="n1"')}${fld('inp_n2', 'Group 2 Size (n<sub>2</sub>)', 'number', d.n2, 'step="1" min="2" data-k="n2"')}</div>`
+          : `<div class="field"><label for="inp_r1">Group 1 Raw Data</label><textarea id="inp_r1" rows="2" data-k="raw1">${d.raw1}</textarea></div>
+             <div class="field"><label for="inp_r2">Group 2 Raw Data</label><textarea id="inp_r2" rows="2" data-k="raw2">${d.raw2}</textarea></div>`;
       }
 
       wrap.querySelectorAll('input, textarea').forEach(el => {
@@ -948,10 +972,8 @@ function fmtMoney2(n) {
       const svg = document.getElementById('distSvg');
       const W = 640, H = 240, padL = 30, padR = 30, padT = 20, padB = 34;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      const maxX = Math.max(4, Math.min(8, Math.abs(stat) + 1.2));
-      const minX = -maxX;
-      const pdf = x => isT ? tPdf(x, df) : normalPdf(x);
-      const peak = pdf(0);
+      const maxX = Math.max(4, Math.min(8, Math.abs(stat) + 1.2)), minX = -maxX;
+      const pdf = x => isT ? tPdf(x, df) : normalPdf(x), peak = pdf(0);
       const toX = x => padL + ((x - minX) / (maxX - minX)) * plotW;
       const toY = y => padT + plotH - (y / peak) * (plotH * 0.9);
       const baseY = padT + plotH;
@@ -961,7 +983,6 @@ function fmtMoney2(n) {
         const x = minX + (i / 180) * (maxX - minX);
         curvePath += (i === 0 ? `M ${toX(x)} ${toY(pdf(x))}` : ` L ${toX(x)} ${toY(pdf(x))}`);
       }
-
       function shadeRange(a, b) {
         if (a >= b) return '';
         let d = `M ${toX(a)} ${baseY}`;
@@ -971,7 +992,6 @@ function fmtMoney2(n) {
         }
         return d + ` L ${toX(b)} ${baseY} Z`;
       }
-
       let shadeHtml = '';
       if (tail === 'left') shadeHtml = `<path d="${shadeRange(minX, Math.min(maxX, stat))}" fill="rgba(37,99,235,0.32)" />`;
       else if (tail === 'right') shadeHtml = `<path d="${shadeRange(Math.max(minX, stat), maxX)}" fill="rgba(37,99,235,0.32)" />`;
@@ -989,32 +1009,21 @@ function fmtMoney2(n) {
                 <text x="${cx}" y="${padT + 12}" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">${fmt(c, 2)}</text>`;
       }).join('');
 
-      const clampedStat = Math.max(minX, Math.min(maxX, stat));
-      const sx = toX(clampedStat);
+      const clampedStat = Math.max(minX, Math.min(maxX, stat)), sx = toX(clampedStat);
       let ticks = '';
       for (let t = Math.ceil(minX); t <= Math.floor(maxX); t++) {
         const tx = toX(t);
         ticks += `<line x1="${tx}" y1="${baseY}" x2="${tx}" y2="${baseY + 5}" stroke="#94a3b8" />
                   <text x="${tx}" y="${baseY + 18}" text-anchor="middle" font-size="11" fill="#64748b">${t}</text>`;
       }
-
-      svg.innerHTML = `
-        ${shadeHtml}
-        <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5" />
-        ${ticks}
-        <path d="${curvePath}" fill="none" stroke="#2563eb" stroke-width="2.75" />
-        ${critLines}
-        <line x1="${sx}" y1="${padT + 18}" x2="${sx}" y2="${baseY}" stroke="currentColor" stroke-width="2" />
-        <circle cx="${sx}" cy="${toY(pdf(clampedStat))}" r="5" fill="#2563eb" stroke="#fff" stroke-width="2" />
-        <text x="${sx}" y="${baseY - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${isT ? 't' : 'z'} = ${fmt(stat, 3)}</text>
-      `;
+      svg.innerHTML = `${shadeHtml}<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5" />${ticks}<path d="${curvePath}" fill="none" stroke="#2563eb" stroke-width="2.75" />${critLines}<line x1="${sx}" y1="${padT + 18}" x2="${sx}" y2="${baseY}" stroke="currentColor" stroke-width="2" /><circle cx="${sx}" cy="${toY(pdf(clampedStat))}" r="5" fill="#2563eb" stroke="#fff" stroke-width="2" /><text x="${sx}" y="${baseY - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${isT ? 't' : 'z'} = ${fmt(stat, 3)}</text>`;
     }
 
     function calculate() {
       const tail = document.getElementById('tailSelect').value;
       const alpha = parseFloat(document.getElementById('alphaInput').value);
       let stat = NaN, pval = NaN, df = null, isT = false;
-      let h0 = '', ha = '', paramsText = '', formulaHtml = '', probText = '';
+      let h0 = '', ha = '', paramsText = '', step3Html = '', probText = '';
       const sym = tail === 'two' ? '&ne;' : tail === 'left' ? '&lt;' : '&gt;';
       const plainSym = tail === 'two' ? 'not equal to' : tail === 'left' ? 'less than' : 'greater than';
 
@@ -1027,13 +1036,17 @@ function fmtMoney2(n) {
           xbar = parsed.mean; n = parsed.n;
         }
         if (!(d.sigma > 0) || !(n >= 2)) return showError('Check that sigma > 0 and n >= 2.');
-        const se = d.sigma / Math.sqrt(n);
-        stat = (xbar - d.mu0) / se;
+        const se = d.sigma / Math.sqrt(n), diff = xbar - d.mu0;
+        stat = diff / se;
         pval = tail === 'left' ? normalCdf(stat) : tail === 'right' ? 1 - normalCdf(stat) : 2 * (1 - normalCdf(Math.abs(stat)));
         h0 = `H<sub>0</sub>: &mu; = ${d.mu0}`;
         ha = `H<sub>a</sub>: &mu; ${sym} ${d.mu0}`;
         paramsText = `x&#772; = ${fmt(xbar, 4)}, &sigma; = ${d.sigma}, n = ${n}, &alpha; = ${alpha}`;
-        formulaHtml = `z = (x&#772; - &mu;<sub>0</sub>) / (&sigma; / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        step3Html = stepLines([
+          ['Formula', `<math><mi>z</mi><mo>=</mo><mfrac><mrow><mover><mi>x</mi><mo>&macr;</mo></mover><mo>&minus;</mo><msub><mi>&mu;</mi><mn>0</mn></msub></mrow><mrow><mi>&sigma;</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></math>`],
+          ['Plug In Values', `<math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>${fmt(xbar, 4)}</mn><mo>&minus;</mo><mn>${d.mu0}</mn></mrow><mrow><mn>${d.sigma}</mn><mo>/</mo><msqrt><mn>${n}</mn></msqrt></mrow></mfrac></math>`],
+          ['Numerator & Standard Error', `<math><mi>z</mi><mo>=</mo><mfrac><mn>${fmt(diff, 4)}</mn><mn>${fmt(se, 4)}</mn></mfrac><mo>=</mo><mn class="math-result">${fmt(stat, 4)}</mn></math>`]
+        ]);
         probText = tail === 'two' ? `p = 2 &middot; P(Z &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(Z ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
       } else if (state.test === 't1') {
         isT = true;
@@ -1046,25 +1059,32 @@ function fmtMoney2(n) {
         }
         if (!(s > 0) || !(n >= 2)) return showError('Check that s > 0 and n >= 2.');
         df = n - 1;
-        const se = s / Math.sqrt(n);
-        stat = (xbar - d.mu0) / se;
+        const se = s / Math.sqrt(n), diff = xbar - d.mu0;
+        stat = diff / se;
         pval = tail === 'left' ? tCdf(stat, df) : tail === 'right' ? 1 - tCdf(stat, df) : 2 * (1 - tCdf(Math.abs(stat), df));
         h0 = `H<sub>0</sub>: &mu; = ${d.mu0}`;
         ha = `H<sub>a</sub>: &mu; ${sym} ${d.mu0}`;
-        paramsText = `x&#772; = ${fmt(xbar, 4)}, s = ${fmt(s, 4)}, n = ${n}, df = ${df}, &alpha; = ${alpha}`;
-        formulaHtml = `t = (x&#772; - &mu;<sub>0</sub>) / (s / &radic;n) = (${fmt(xbar, 4)} - ${d.mu0}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        paramsText = `x&#772; = ${fmt(xbar, 4)}, s = ${fmt(s, 4)}, n = ${n}, df = n &minus; 1 = ${df}, &alpha; = ${alpha}`;
+        step3Html = stepLines([
+          ['Formula', `<math><mi>t</mi><mo>=</mo><mfrac><mrow><mover><mi>x</mi><mo>&macr;</mo></mover><mo>&minus;</mo><msub><mi>&mu;</mi><mn>0</mn></msub></mrow><mrow><mi>s</mi><mo>/</mo><msqrt><mi>n</mi></msqrt></mrow></mfrac></math>`],
+          ['Plug In Values', `<math><mi>t</mi><mo>=</mo><mfrac><mrow><mn>${fmt(xbar, 4)}</mn><mo>&minus;</mo><mn>${d.mu0}</mn></mrow><mrow><mn>${fmt(s, 4)}</mn><mo>/</mo><msqrt><mn>${n}</mn></msqrt></mrow></mfrac></math>`],
+          ['Numerator & Standard Error', `<math><mi>t</mi><mo>=</mo><mfrac><mn>${fmt(diff, 4)}</mn><mn>${fmt(se, 4)}</mn></mfrac><mo>=</mo><mn class="math-result">${fmt(stat, 4)}</mn></math>`]
+        ]);
         probText = tail === 'two' ? `p = 2 &middot; P(T<sub>${df}</sub> &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(T<sub>${df}</sub> ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
       } else if (state.test === 'p1') {
         const d = state.p1;
         if (!(d.p0 > 0 && d.p0 < 1) || !(d.n >= 2) || d.x < 0 || d.x > d.n) return showError('Check that 0 < p0 < 1 and 0 <= x <= n.');
-        const phat = d.x / d.n;
-        const se = Math.sqrt((d.p0 * (1 - d.p0)) / d.n);
-        stat = (phat - d.p0) / se;
+        const phat = d.x / d.n, se = Math.sqrt((d.p0 * (1 - d.p0)) / d.n), diff = phat - d.p0;
+        stat = diff / se;
         pval = tail === 'left' ? normalCdf(stat) : tail === 'right' ? 1 - normalCdf(stat) : 2 * (1 - normalCdf(Math.abs(stat)));
         h0 = `H<sub>0</sub>: p = ${d.p0}`;
         ha = `H<sub>a</sub>: p ${sym} ${d.p0}`;
         paramsText = `p&#770; = ${d.x}/${d.n} = ${fmt(phat, 4)}, p<sub>0</sub> = ${d.p0}, n = ${d.n}, &alpha; = ${alpha}`;
-        formulaHtml = `z = (p&#770; - p<sub>0</sub>) / &radic;(p<sub>0</sub>(1 - p<sub>0</sub>)/n) = (${fmt(phat, 4)} - ${d.p0}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        step3Html = stepLines([
+          ['Formula', `<math><mi>z</mi><mo>=</mo><mfrac><mrow><mover><mi>p</mi><mo>^</mo></mover><mo>&minus;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><msqrt><mfrac><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>&minus;</mo><msub><mi>p</mi><mn>0</mn></msub><mo>)</mo></mrow><mi>n</mi></mfrac></msqrt></mfrac></math>`],
+          ['Plug In Values', `<math><mi>z</mi><mo>=</mo><mfrac><mrow><mn>${fmt(phat, 4)}</mn><mo>&minus;</mo><mn>${d.p0}</mn></mrow><msqrt><mfrac><mrow><mn>${d.p0}</mn><mo>(</mo><mn>${fmt(1 - d.p0, 2)}</mn><mo>)</mo></mrow><mn>${d.n}</mn></mfrac></msqrt></mfrac></math>`],
+          ['Numerator & Standard Error', `<math><mi>z</mi><mo>=</mo><mfrac><mn>${fmt(diff, 4)}</mn><mn>${fmt(se, 4)}</mn></mfrac><mo>=</mo><mn class="math-result">${fmt(stat, 4)}</mn></math>`]
+        ]);
         probText = tail === 'two' ? `p = 2 &middot; P(Z &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(Z ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
       } else {
         isT = true;
@@ -1076,14 +1096,18 @@ function fmtMoney2(n) {
           m1 = p1.mean; s1 = p1.sd; n1 = p1.n; m2 = p2.mean; s2 = p2.sd; n2 = p2.n;
         }
         if (!(s1 > 0 && s2 > 0 && n1 >= 2 && n2 >= 2)) return showError('Check that s1, s2 > 0 and n1, n2 >= 2.');
-        const v1 = (s1 * s1) / n1, v2 = (s2 * s2) / n2, se = Math.sqrt(v1 + v2);
-        stat = (m1 - m2) / se;
+        const v1 = (s1 * s1) / n1, v2 = (s2 * s2) / n2, se = Math.sqrt(v1 + v2), diff = m1 - m2;
+        stat = diff / se;
         df = ((v1 + v2) ** 2) / ((v1 * v1) / (n1 - 1) + (v2 * v2) / (n2 - 1));
         pval = tail === 'left' ? tCdf(stat, df) : tail === 'right' ? 1 - tCdf(stat, df) : 2 * (1 - tCdf(Math.abs(stat), df));
-        h0 = `H<sub>0</sub>: &mu;<sub>1</sub> - &mu;<sub>2</sub> = 0`;
-        ha = `H<sub>a</sub>: &mu;<sub>1</sub> - &mu;<sub>2</sub> ${sym} 0`;
+        h0 = `H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> = 0`;
+        ha = `H<sub>a</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> ${sym} 0`;
         paramsText = `x&#772;<sub>1</sub> = ${fmt(m1, 3)}, s<sub>1</sub> = ${fmt(s1, 3)}, n<sub>1</sub> = ${n1} | x&#772;<sub>2</sub> = ${fmt(m2, 3)}, s<sub>2</sub> = ${fmt(s2, 3)}, n<sub>2</sub> = ${n2} | Welch df = ${fmt(df, 2)}`;
-        formulaHtml = `t = (x&#772;<sub>1</sub> - x&#772;<sub>2</sub>) / &radic;(s<sub>1</sub>&sup2;/n<sub>1</sub> + s<sub>2</sub>&sup2;/n<sub>2</sub>) = (${fmt(m1, 3)} - ${fmt(m2, 3)}) / ${fmt(se, 4)} = <strong>${fmt(stat, 4)}</strong>`;
+        step3Html = stepLines([
+          ['Formula', `<math><mi>t</mi><mo>=</mo><mfrac><mrow><msub><mover><mi>x</mi><mo>&macr;</mo></mover><mn>1</mn></msub><mo>&minus;</mo><msub><mover><mi>x</mi><mo>&macr;</mo></mover><mn>2</mn></msub></mrow><msqrt><mfrac><msubsup><mi>s</mi><mn>1</mn><mn>2</mn></msubsup><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>s</mi><mn>2</mn><mn>2</mn></msubsup><msub><mi>n</mi><mn>2</mn></msub></mfrac></msqrt></mfrac></math>`],
+          ['Plug In Values', `<math><mi>t</mi><mo>=</mo><mfrac><mrow><mn>${fmt(m1, 3)}</mn><mo>&minus;</mo><mn>${fmt(m2, 3)}</mn></mrow><msqrt><mfrac><msup><mn>${fmt(s1, 3)}</mn><mn>2</mn></msup><mn>${n1}</mn></mfrac><mo>+</mo><mfrac><msup><mn>${fmt(s2, 3)}</mn><mn>2</mn></msup><mn>${n2}</mn></mfrac></msqrt></mfrac></math>`],
+          ['Numerator & Standard Error', `<math><mi>t</mi><mo>=</mo><mfrac><mn>${fmt(diff, 3)}</mn><mn>${fmt(se, 4)}</mn></mfrac><mo>=</mo><mn class="math-result">${fmt(stat, 4)}</mn></math>`]
+        ]);
         probText = tail === 'two' ? `p = 2 &middot; P(T<sub>${fmt(df, 1)}</sub> &gt; |${fmt(stat, 4)}|) = ${fmt(pval, 5)}` : `p = P(T<sub>${fmt(df, 1)}</sub> ${tail === 'left' ? '&lt;' : '&gt;'} ${fmt(stat, 4)}) = ${fmt(pval, 5)}`;
       }
 
@@ -1106,10 +1130,10 @@ function fmtMoney2(n) {
       lastConclusion = `At the α = ${alpha} significance level, since the p-value (${fmt(pval, 4)}) is ${reject ? 'less than or equal to' : 'greater than'} α, we ${reject ? 'reject' : 'fail to reject'} the null hypothesis. There is ${reject ? 'sufficient' : 'insufficient'} statistical evidence to conclude that the ${paramWord} is ${plainSym} ${nullTarget}.`;
 
       document.getElementById('stepsContainer').innerHTML = `
-        <div class="step-item"><div class="step-title">Step 1: State the Hypotheses</div><div>${h0} &nbsp;&nbsp;|&nbsp;&nbsp; ${ha}</div></div>
-        <div class="step-item"><div class="step-title">Step 2: Identify Sample Statistics &amp; Significance</div><div>${paramsText}</div></div>
-        <div class="step-item"><div class="step-title">Step 3: Compute the Test Statistic</div><div class="math-block">${formulaHtml}</div></div>
-        <div class="step-item"><div class="step-title">Step 4: Find the p-Value &amp; Compare to &alpha;</div><div class="math-block">${probText}</div><div>Since ${fmt(pval, 4)} ${reject ? '&le;' : '&gt;'} ${alpha}, we <strong>${reject ? 'reject' : 'fail to reject'} H<sub>0</sub></strong>.</div></div>
+        <div class="step-item"><div class="step-title">Step 1: State the Hypotheses</div>${stepLines([['Null & Alternative', `${h0} &nbsp;&nbsp;|&nbsp;&nbsp; ${ha}`]])}</div>
+        <div class="step-item"><div class="step-title">Step 2: Identify Sample Statistics &amp; Significance</div>${stepLines([['Given Values', paramsText]])}</div>
+        <div class="step-item"><div class="step-title">Step 3: Compute the Test Statistic</div>${step3Html}</div>
+        <div class="step-item"><div class="step-title">Step 4: Find the p-Value &amp; Compare to &alpha;</div>${stepLines([['p-Value', probText], ['Decision Rule', `Since ${fmt(pval, 4)} ${reject ? '&le;' : '&gt;'} ${alpha}, we <strong class="math-result">${reject ? 'reject' : 'fail to reject'} H<sub>0</sub></strong>.`]])}</div>
         <div class="step-item"><div class="step-title">Step 5: Plain-English Exam Conclusion</div><div>${lastConclusion}</div></div>
       `;
       drawCurve(stat, df, tail, alpha, isT);
@@ -1124,55 +1148,35 @@ function fmtMoney2(n) {
     document.querySelectorAll('.tabs [data-test]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tabs [data-test]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.test = btn.dataset.test;
-        renderInputs();
-        calculate();
+        btn.classList.add('active'); state.test = btn.dataset.test; renderInputs(); calculate();
       });
     });
-
     document.getElementById('modeSummaryBtn').addEventListener('click', () => {
-      state.mode = 'summary';
-      document.getElementById('modeSummaryBtn').classList.add('active');
-      document.getElementById('modeRawBtn').classList.remove('active');
-      renderInputs();
-      calculate();
+      state.mode = 'summary'; document.getElementById('modeSummaryBtn').classList.add('active');
+      document.getElementById('modeRawBtn').classList.remove('active'); renderInputs(); calculate();
     });
-
     document.getElementById('modeRawBtn').addEventListener('click', () => {
-      state.mode = 'raw';
-      document.getElementById('modeRawBtn').classList.add('active');
-      document.getElementById('modeSummaryBtn').classList.remove('active');
-      renderInputs();
-      calculate();
+      state.mode = 'raw'; document.getElementById('modeRawBtn').classList.add('active');
+      document.getElementById('modeSummaryBtn').classList.remove('active'); renderInputs(); calculate();
     });
-
     document.getElementById('tailSelect').addEventListener('change', calculate);
     document.getElementById('alphaInput').addEventListener('change', calculate);
     document.getElementById('presetSelect').addEventListener('change', e => {
-      const v = e.target.value;
-      if (!v) return;
-      state.test = v;
-      state.mode = 'summary';
+      const v = e.target.value; if (!v) return;
+      state.test = v; state.mode = 'summary';
       document.querySelectorAll('.tabs [data-test]').forEach(b => b.classList.toggle('active', b.dataset.test === v));
       document.getElementById('modeSummaryBtn').classList.add('active');
       document.getElementById('modeRawBtn').classList.remove('active');
       document.getElementById('tailSelect').value = v === 't1' ? 'left' : v === 'p1' ? 'right' : 'two';
-      renderInputs();
-      calculate();
-      e.target.value = '';
+      renderInputs(); calculate(); e.target.value = '';
     });
-
     document.getElementById('copyConclusionBtn').addEventListener('click', async () => {
       if (!lastConclusion) return;
       await navigator.clipboard.writeText(lastConclusion);
-      const btn = document.getElementById('copyConclusionBtn');
-      btn.textContent = 'Copied!';
+      const btn = document.getElementById('copyConclusionBtn'); btn.textContent = 'Copied!';
       setTimeout(() => { btn.textContent = 'Copy Exam Conclusion'; }, 1500);
     });
-
-    renderInputs();
-    calculate();
+    renderInputs(); calculate();
   </script>
 </body>
 </html>

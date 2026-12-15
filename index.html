@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Step-by-Step Statistics &amp; Finance Calculators | Andrew Kennon</title>
-  <meta name="description" content="Free, ad-free statistics and finance calculators built for students and everyday decisions. Get live graphs, step-by-step worked solutions, and clear formulas." />
+  <title>Accessible Step-by-Step Statistics &amp; Finance Calculators | Andrew Kennon</title>
+  <meta name="description" content="Free, WCAG 2.1 AA accessible statistics, college GPA, real estate, and finance calculators with native MathML step-by-step worked solutions, screen-reader support, and live visuals." />
   <link rel="canonical" href="https://calculators.andrewkennon.com/" />
-  <meta property="og:title" content="Step-by-Step Statistics &amp; Finance Calculators" />
-  <meta property="og:description" content="Fast, uncluttered statistics and finance calculators with live visuals and 5-step worked solutions." />
+  <meta property="og:title" content="Accessible Step-by-Step Statistics &amp; Finance Calculators" />
+  <meta property="og:description" content="WCAG 2.1 AA accessible statistics and finance calculators with native MathML, live visuals, and step-by-step worked solutions." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://calculators.andrewkennon.com/" />
   <style>
@@ -19,22 +19,19 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
   --surface: #ffffff;
   --surface-alt: #f8fafc;
-  --surface-elevated: #ffffff;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --text: #0f172a;
   --text-muted: #475569;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: rgba(37, 99, 235, 0.1);
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.1);
-  --amber: #d97706;
-  --purple: #7c3aed;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.1);
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.1);
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
@@ -49,19 +46,18 @@
                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
   --surface: #111827;
   --surface-alt: #1e293b;
-  --surface-elevated: #162032;
   --border: #1f2937;
   --border-strong: #334155;
   --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-soft: rgba(59, 130, 246, 0.16);
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --danger: #f87171;
+  --text-muted: #cbd5e1;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --danger: #fca5a5;
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --success: #4ade80;
+  --success: #86efac;
   --success-soft: rgba(74, 222, 128, 0.15);
   --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.55);
@@ -84,6 +80,27 @@ body {
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* WCAG Skip Link & Focus Rings */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .container {
   max-width: 1180px;
   margin: 0 auto;
@@ -92,7 +109,7 @@ a:hover { text-decoration: underline; }
 
 /* Header */
 .site-header {
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -120,17 +137,15 @@ a:hover { text-decoration: underline; }
   gap: 0.6rem;
   letter-spacing: -0.02em;
 }
-
 .brand:hover { text-decoration: none; }
 
 .brand-badge {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, #2563eb, #0d9488);
   color: #fff;
   font-size: 0.78rem;
   padding: 0.25rem 0.55rem;
   border-radius: 8px;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
 .nav-right {
@@ -163,20 +178,18 @@ a:hover { text-decoration: underline; }
 }
 
 .theme-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--surface-alt);
   color: var(--text);
   border-radius: 8px;
-  padding: 0.4rem 0.65rem;
+  padding: 0.4rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 /* Hero */
-.hero {
-  padding: 2.25rem 0 1.5rem;
-}
+.hero { padding: 2.25rem 0 1.5rem; }
 
 .hero-pill {
   display: inline-flex;
@@ -275,11 +288,7 @@ a:hover { text-decoration: underline; }
   color: var(--primary);
   margin-bottom: 0.5rem;
 }
-
-.tag.finance {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
+.tag.finance { background: var(--accent-soft); color: var(--accent); }
 
 /* Segmented Tabs */
 .tabs {
@@ -309,7 +318,7 @@ a:hover { text-decoration: underline; }
 .tab-btn.active {
   background: var(--surface);
   color: var(--primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
 }
 
 /* Inputs & Sliders */
@@ -324,9 +333,16 @@ a:hover { text-decoration: underline; }
 
 .field label {
   display: block;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.field small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
 }
 
 .field-val {
@@ -338,6 +354,7 @@ a:hover { text-decoration: underline; }
 
 .field input[type="number"],
 .field input[type="text"],
+.field input[type="date"],
 .field select,
 .field textarea {
   width: 100%;
@@ -348,15 +365,12 @@ a:hover { text-decoration: underline; }
   font-family: inherit;
   background: var(--surface-alt);
   color: var(--text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
   background: var(--surface);
 }
 
@@ -386,22 +400,16 @@ input[type="range"] {
   background: var(--surface-alt);
   color: var(--text);
   cursor: pointer;
-  transition: all 0.15s ease;
 }
-
 .btn:hover { background: var(--border); text-decoration: none; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), #1d4ed8);
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25);
 }
-
-.btn-primary:hover {
-  filter: brightness(1.08);
-  text-decoration: none;
-}
+.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
 
 /* KPIs & Verdict */
 .kpi-row {
@@ -440,14 +448,10 @@ input[type="range"] {
   font-weight: 600;
   margin-bottom: 1.1rem;
   font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
 }
-
-.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent); }
-.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
-.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); }
+.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
 
 /* Stacked Breakdown Bar */
 .stack-bar {
@@ -463,7 +467,7 @@ input[type="range"] {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
@@ -484,44 +488,65 @@ input[type="range"] {
   background: var(--surface-alt);
   margin-bottom: 1rem;
 }
+.chart-box svg { width: 100%; height: auto; display: block; }
 
-.chart-box svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Worked Steps */
+/* Accessible Step-by-Step Math Formatting */
 .steps-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .step-item {
   border: 1px solid var(--border);
   border-left: 4px solid var(--primary);
   border-radius: 12px;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.15rem;
   background: var(--surface-alt);
 }
 
 .step-title {
   font-weight: 700;
-  font-size: 0.92rem;
-  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
   color: var(--primary);
 }
 
-.math-block {
-  font-family: var(--mono);
+.math-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.math-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 0.65rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border-radius: 8px;
-  font-size: 0.85rem;
   overflow-x: auto;
-  margin: 0.4rem 0;
+}
+
+.math-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+math {
+  font-size: 1.05rem;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  color: var(--text);
+}
+
+.math-result {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
 }
 
 /* Tables */
@@ -544,11 +569,10 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
   color: var(--text-muted);
   font-size: 0.85rem;
 }
-
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
 @media print {
-  .site-header, .no-print, .site-footer { display: none !important; }
+  .site-header, .no-print, .site-footer, .skip-link { display: none !important; }
   .calc-grid { grid-template-columns: 1fr; }
   .card { box-shadow: none; border: 1px solid #ccc; }
 }
@@ -560,7 +584,8 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
     "@type": "WebSite",
     "name": "Kennon Step-by-Step Calculators",
     "url": "https://calculators.andrewkennon.com/",
-    "description": "Free, ad-free statistics and finance calculators with live distribution curves, amortization charts, and step-by-step worked solutions."
+    "description": "Free, WCAG 2.1 AA accessible statistics, GPA, real estate, and finance calculators with native MathML, live graphs, and step-by-step worked solutions.",
+    "accessibilityFeature": ["MathML", "highContrastDisplay", "ARIA", "keyboardNavigation"]
   }
   </script>
 </head>
@@ -571,31 +596,31 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
       <div class="nav-right">
         <nav class="nav-links" aria-label="Main navigation">
           <a href="/hypothesis-test-calculator">Hypothesis Test</a>
-          <a href="/confidence-interval-calculator">Confidence Interval</a>
-          <a href="/mortgage-calculator">Mortgage &amp; PMI</a>
-          <a href="/loan-payoff-calculator">Loan Payoff</a>
-          <a href="/compound-interest-calculator">Compound Interest</a>
+          <a href="/chi-square-calculator">Chi-Square</a>
+          <a href="/normal-distribution-calculator">Normal / Z</a>
+          <a href="/mortgage-calculator">Mortgage</a>
+          <a href="/florida-seller-net-sheet">FL Net Sheet</a>
         </nav>
         <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="hero">
-      <div class="hero-pill">Zero Ads &middot; Live Visuals &middot; Worked Solutions</div>
+      <div class="hero-pill">WCAG 2.1 AA Accessible &middot; Native MathML &middot; Zero Ads</div>
       <h1>Statistics &amp; Finance Calculators That Show Every Step</h1>
-      <p>Built by a math and statistics professor to replace ad-cluttered, black-box calculators. Pick a tool below for instant interactive graphs and clean step-by-step worked solutions.</p>
+      <p>Built by a math and statistics professor to replace ad-cluttered, black-box calculators. Every tool is <strong>WCAG 2.1 AA accessible</strong>—featuring full keyboard navigation, screen-reader-ready MathML equations, high-contrast light/dark modes, and clear step-by-step worked solutions.</p>
     </section>
 
-    <section aria-label="Statistics Calculators">
-      <h2>Statistics Calculators for Students</h2>
+    <section aria-label="Statistics &amp; Student Calculators">
+      <h2>Statistics &amp; Student Calculators</h2>
       <div class="hub-grid">
         <article class="card hub-card">
           <div>
             <span class="tag">Statistics</span>
             <h3>Hypothesis Test &amp; P-Value Visualizer</h3>
-            <p>Run 1-sample Z, 1-sample t, 1-proportion Z, and Welch's 2-sample t-tests using summary stats or raw data. Includes a live shaded distribution curve, 5-step worked solution, and exam-ready conclusion.</p>
+            <p>1-sample Z, 1-sample t, 1-proportion Z, and Welch's 2-sample t-tests with a live shaded curve, 5-step worked solution, and exam conclusion.</p>
           </div>
           <a class="btn btn-primary" href="/hypothesis-test-calculator">Open Hypothesis Test Tool &rarr;</a>
         </article>
@@ -604,21 +629,57 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
           <div>
             <span class="tag">Statistics</span>
             <h3>Confidence Interval &amp; Sample Size Calculator</h3>
-            <p>Calculate Z, t, and proportion confidence intervals or solve for the minimum required sample size (n) given your margin of error—complete with a visual interval bar and step-by-step math.</p>
+            <p>Calculate Z, t, and proportion confidence intervals or solve for minimum sample size (n) given your target margin of error.</p>
           </div>
           <a class="btn btn-primary" href="/confidence-interval-calculator">Open CI &amp; Sample Size Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag">Statistics</span>
+            <h3>Chi-Square (&chi;&sup2;) Test Calculator</h3>
+            <p>Run Goodness-of-Fit or 2-way Contingency Table Independence tests with automatic expected counts and cell-by-cell contributions.</p>
+          </div>
+          <a class="btn btn-primary" href="/chi-square-calculator">Open Chi-Square Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag">Statistics</span>
+            <h3>Normal Distribution &amp; Z-Score Visualizer</h3>
+            <p>Find left, right, and between normal probabilities or inverse percentiles with a live shaded bell curve and Z-score steps.</p>
+          </div>
+          <a class="btn btn-primary" href="/normal-distribution-calculator">Open Normal / Z Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag">Statistics</span>
+            <h3>Linear Regression &amp; Correlation (r)</h3>
+            <p>Compute the least-squares regression line, correlation r, R&sup2;, and Y predictions with a live SVG scatter plot.</p>
+          </div>
+          <a class="btn btn-primary" href="/linear-regression-calculator">Open Regression Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag">Student Tools</span>
+            <h3>College GPA &amp; Final Exam Grade</h3>
+            <p>Find out what score you need on your final exam to hit your target grade, or calculate your semester and cumulative GPA.</p>
+          </div>
+          <a class="btn btn-primary" href="/gpa-grade-calculator">Open GPA &amp; Final Tool &rarr;</a>
         </article>
       </div>
     </section>
 
-    <section aria-label="Finance Calculators">
-      <h2>Finance Calculators</h2>
+    <section aria-label="Finance &amp; Real Estate Calculators">
+      <h2>Finance &amp; Real Estate Calculators</h2>
       <div class="hub-grid">
         <article class="card hub-card">
           <div>
             <span class="tag finance">Finance</span>
-            <h3>True Mortgage, PMI &amp; Extra Payment Calculator</h3>
-            <p>See your real monthly payment including principal, interest, property tax, insurance, and PMI drop-off. Compare standard vs. extra monthly payments side by side with exact interest saved.</p>
+            <h3>True Mortgage, PMI &amp; Extra Payment</h3>
+            <p>See your real monthly payment (P&amp;I, tax, insurance, PMI drop-off at 78% LTV) and compare extra monthly payments side by side.</p>
           </div>
           <a class="btn btn-primary" href="/mortgage-calculator">Open Mortgage Calculator &rarr;</a>
         </article>
@@ -626,8 +687,8 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
         <article class="card hub-card">
           <div>
             <span class="tag finance">Finance</span>
-            <h3>Student Loan &amp; Debt Payoff Calculator</h3>
-            <p>Find out how fast you can pay off student loans, auto loans, or credit cards. Compare your minimum payment against adding extra each month with a visual payoff timeline.</p>
+            <h3>Student Loan &amp; Debt Payoff</h3>
+            <p>Find out how fast you can pay off student loans or debt, and how much interest an extra monthly payment saves.</p>
           </div>
           <a class="btn btn-primary" href="/loan-payoff-calculator">Open Loan Payoff Tool &rarr;</a>
         </article>
@@ -635,41 +696,97 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
         <article class="card hub-card">
           <div>
             <span class="tag finance">Finance</span>
-            <h3>Compound Interest &amp; Savings Growth Calculator</h3>
-            <p>Model how an initial deposit and monthly contributions grow over time with daily, monthly, quarterly, or annual compounding—plus optional inflation adjustment.</p>
+            <h3>Compound Interest &amp; Savings Growth</h3>
+            <p>Model initial deposits and monthly contributions with daily/monthly/annual compounding and optional inflation adjustment.</p>
           </div>
           <a class="btn btn-primary" href="/compound-interest-calculator">Open Compound Interest Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag finance">Real Estate</span>
+            <h3>Florida Seller Net Sheet &amp; Closing Costs</h3>
+            <p>Estimate Florida home sale proceeds with deed doc stamps, promulgated title insurance, and property tax proration in Quick or Detailed mode.</p>
+          </div>
+          <a class="btn btn-primary" href="/florida-seller-net-sheet">Open FL Seller Net Sheet &rarr;</a>
         </article>
       </div>
     </section>
 
-    <section class="seo-section card">
-      <h2>Why These Calculators Are Different</h2>
-      <p>Most online calculators either hide the formula completely or bury a tiny input box under pop-ups and banner ads. Every tool here runs instantaneously in your browser with zero tracking bloat, mobile-friendly sliders, dark mode, and professor-grade step-by-step explanations.</p>
+    <section class="seo-section card" aria-label="Accessibility Standards">
+      <h2>Built for Accessibility (WCAG 2.1 AA &amp; MathML)</h2>
+      <p>Every calculator on this site is engineered for universal access in college classrooms and everyday use:</p>
+      <div class="faq-item">
+        <h3>Screen-Reader Ready Native MathML</h3>
+        <p>All step-by-step formulas, fractions, exponents, square roots, and statistical symbols are rendered with semantic HTML5 <code>&lt;math&gt;</code> (MathML) instead of flat text or unlabelled images, so assistive technologies read equations accurately.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Keyboard Navigation, ARIA &amp; High-Contrast Modes</h3>
+        <p>Includes skip-to-main-content links, high-contrast focus indicators, explicit form labels, ARIA live regions for dynamic results, and WCAG AA contrast ratios in both Light and Dark themes.</p>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
-      <span><a href="https://www.andrewkennon.com">andrewkennon.com</a></span>
+      <span><a href="https://www.andrewkennon.com">andrewkennon.com</a> &middot; <a href="/privacy-disclosure">Privacy &amp; Disclosure</a></span>
     </div>
   </footer>
   <script>
-// Shared UI theme toggle + statistical & financial math utilities
+// Shared accessible UI helpers (theme toggle, ARIA tabs, live regions) + math utilities
 
-(function initTheme() {
+(function initAccessibleUI() {
   const saved = localStorage.getItem('ak_theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
+
   window.addEventListener('DOMContentLoaded', () => {
+    // 1. Add Skip to Main Content link automatically if not present
+    if (!document.querySelector('.skip-link')) {
+      const main = document.querySelector('main');
+      if (main) {
+        if (!main.id) main.id = 'main-content';
+        const skip = document.createElement('a');
+        skip.href = `#${main.id}`;
+        skip.className = 'skip-link';
+        skip.textContent = 'Skip to main content';
+        document.body.prepend(skip);
+      }
+    }
+
+    // 2. Theme toggle with aria-pressed
     const btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    btn.textContent = saved === 'dark' ? 'Light Mode' : 'Dark Mode';
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('ak_theme', next);
-      btn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+    if (btn) {
+      const syncBtn = t => {
+        btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      };
+      syncBtn(saved);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ak_theme', next);
+        syncBtn(next);
+      });
+    }
+
+    // 3. Sync ARIA role="tab" & aria-selected on all tablists
+    document.querySelectorAll('.tabs').forEach(tablist => {
+      tablist.setAttribute('role', 'tablist');
+      const syncTabs = () => {
+        tablist.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        });
+      };
+      syncTabs();
+      tablist.addEventListener('click', () => setTimeout(syncTabs, 0));
+    });
+
+    // 4. Add aria-live="polite" to verdict banners
+    document.querySelectorAll('.verdict').forEach(v => {
+      v.setAttribute('aria-live', 'polite');
+      v.setAttribute('role', 'status');
     });
   });
 })();
@@ -807,6 +924,13 @@ function fmtMoney(n) {
 function fmtMoney2(n) {
   if (!Number.isFinite(n)) return '$0.00';
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+}
+
+// Helper to render accessible multi-line MathML step blocks
+function stepLines(lines) {
+  return `<div class="math-lines">${lines.map(([tag, html]) =>
+    `<div class="math-line"><span class="math-tag">${tag}</span><div>${html}</div></div>`
+  ).join('')}</div>`;
 }
 
 </script>
