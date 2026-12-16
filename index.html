@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="fo-verify" content="194c162e-cfeb-4d35-bda3-c2b5fcf4480e" />
   <title>Accessible Step-by-Step Statistics &amp; Finance Calculators | Andrew Kennon</title>
   <meta name="description" content="Free, WCAG 2.1 AA accessible statistics, college GPA, real estate, and finance calculators with native MathML step-by-step worked solutions, screen-reader support, and live visuals." />
   <link rel="canonical" href="https://calculators.andrewkennon.com/" />
@@ -608,7 +609,7 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
 
   <main id="main-content" class="container">
     <section class="hero">
-      <div class="hero-pill">WCAG 2.1 AA Accessible &middot; Native MathML &middot; Zero Ads</div>
+      <div class="hero-pill">15 Interactive Tools &middot; WCAG 2.1 AA Accessible &middot; Native MathML</div>
       <h1>Statistics &amp; Finance Calculators That Show Every Step</h1>
       <p>Built by a math and statistics professor to replace ad-cluttered, black-box calculators. Every tool is <strong>WCAG 2.1 AA accessible</strong>—featuring full keyboard navigation, screen-reader-ready MathML equations, high-contrast light/dark modes, and clear step-by-step worked solutions.</p>
     </section>
@@ -669,6 +670,24 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
           </div>
           <a class="btn btn-primary" href="/gpa-grade-calculator">Open GPA &amp; Final Tool &rarr;</a>
         </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag">Statistics</span>
+            <h3>One-Way ANOVA &amp; F-Test Calculator</h3>
+            <p>Compare 3 to 5 group means using raw data or summary stats with a full ANOVA table, F-curve, &eta;&sup2; effect size, and MathML steps.</p>
+          </div>
+          <a class="btn btn-primary" href="/anova-calculator">Open ANOVA Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag">Statistics</span>
+            <h3>Binomial &amp; Poisson Probability</h3>
+            <p>Compute exact, cumulative, and tail probabilities with a live distribution bar chart, mean, standard deviation, and MathML steps.</p>
+          </div>
+          <a class="btn btn-primary" href="/binomial-probability-calculator">Open Binomial / Poisson Tool &rarr;</a>
+        </article>
       </div>
     </section>
 
@@ -709,6 +728,33 @@ th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted);
             <p>Estimate Florida home sale proceeds with deed doc stamps, promulgated title insurance, and property tax proration in Quick or Detailed mode.</p>
           </div>
           <a class="btn btn-primary" href="/florida-seller-net-sheet">Open FL Seller Net Sheet &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag finance">Finance</span>
+            <h3>401(k) &amp; Retirement Savings</h3>
+            <p>Project your retirement nest egg with employer match, inflation-adjusted dollars, 4% rule monthly income, and MathML steps.</p>
+          </div>
+          <a class="btn btn-primary" href="/retirement-calculator">Open Retirement Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag finance">Real Estate</span>
+            <h3>Rent vs. Buy Home Calculator</h3>
+            <p>Compare net wealth of buying vs. renting and investing your down payment, with break-even year chart and full equity math.</p>
+          </div>
+          <a class="btn btn-primary" href="/rent-vs-buy-calculator">Open Rent vs. Buy Tool &rarr;</a>
+        </article>
+
+        <article class="card hub-card">
+          <div>
+            <span class="tag finance">Finance</span>
+            <h3>Credit Card Payoff &amp; Interest</h3>
+            <p>See exact months to payoff, total interest paid, and savings versus minimum payments with a live curve and MathML steps.</p>
+          </div>
+          <a class="btn btn-primary" href="/credit-card-payoff-calculator">Open Credit Card Tool &rarr;</a>
         </article>
       </div>
     </section>
@@ -926,11 +972,28 @@ function fmtMoney2(n) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 }
 
+function fPdf(x, d1, d2) {
+  if (x <= 0 || d1 <= 0 || d2 <= 0) return 0;
+  const logB = logGamma(d1 / 2) + logGamma(d2 / 2) - logGamma((d1 + d2) / 2);
+  const lnVal = (d1 / 2) * Math.log(d1) + (d2 / 2) * Math.log(d2) + (d1 / 2 - 1) * Math.log(x)
+    - ((d1 + d2) / 2) * Math.log(d1 * x + d2) - logB;
+  return Math.exp(lnVal);
+}
+
+function fCdf(x, d1, d2) {
+  if (x <= 0) return 0;
+  const u = (d1 * x) / (d1 * x + d2);
+  return betainc(d1 / 2, d2 / 2, u);
+}
+
 // Helper to render accessible multi-line MathML step blocks
 function stepLines(lines) {
-  return `<div class="math-lines">${lines.map(([tag, html]) =>
-    `<div class="math-line"><span class="math-tag">${tag}</span><div>${html}</div></div>`
-  ).join('')}</div>`;
+  return `<div class="math-lines">${lines.map(item => {
+    const tag = Array.isArray(item) ? item[0] : item.tag;
+    const html = Array.isArray(item) ? item[1] : item.html;
+    const cls = (!Array.isArray(item) && item.cls) ? ` ${item.cls}` : '';
+    return `<div class="math-line${cls}"><span class="math-tag">${tag}</span><div>${html}</div></div>`;
+  }).join('')}</div>`;
 }
 
 </script>

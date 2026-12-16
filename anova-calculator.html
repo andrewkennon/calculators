@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Way ANOVA &amp; F-Test Calculator (Step-by-Step)</title>
+  <meta name="description" content="Free WCAG 2.1 AA accessible One-Way ANOVA calculator. Compute SS Between, SS Within, MS, F-statistic, p-value, and Eta-squared with live F-curve and MathML steps." />
+  <link rel="canonical" href="https://calculators.andrewkennon.com/anova-calculator" />
+  <meta property="og:title" content="One-Way ANOVA &amp; F-Test Calculator — Step-by-Step" />
+  <meta property="og:description" content="Run a One-Way ANOVA from raw group data or summary statistics with an ANOVA table, live F-distribution curve, and step-by-step MathML." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://calculators.andrewkennon.com/anova-calculator" />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+  --bg: #f4f7fb;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.09), transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: rgba(29, 78, 216, 0.1);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.1);
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.16), transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.12), transparent 40%);
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #1f2937;
+  --border-strong: #334155;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.16);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+  --danger: #fca5a5;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --success: #86efac;
+  --success-soft: rgba(74, 222, 128, 0.15);
+  --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px -4px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* WCAG Skip Link & Focus Rings */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  z-index: 100;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header */
+.site-header {
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+
+.brand-badge {
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: #fff;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  font-size: 0.87rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+  text-decoration: none;
+}
+
+.theme-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Hero */
+.hero { padding: 2.25rem 0 1.5rem; }
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 720px;
+  font-size: 1.05rem;
+}
+
+/* Layouts & Cards */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .calc-grid {
+    grid-template-columns: 410px 1fr;
+    align-items: start;
+  }
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem;
+}
+
+.card h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card h3 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.tag.finance { background: var(--accent-soft); color: var(--accent); }
+
+/* Segmented Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+}
+
+.tab-btn {
+  flex: 1 1 auto;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 0.48rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+/* Inputs & Sliders */
+.field { margin-bottom: 1rem; }
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+.field-val {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.field input[type="number"],
+.field input[type="text"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  margin-top: 0.45rem;
+  cursor: pointer;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover { background: var(--border); text-decoration: none; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-primary:hover { filter: brightness(1.08); text-decoration: none; }
+
+/* KPIs & Verdict */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.kpi {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.verdict {
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+  font-size: 0.95rem;
+}
+.verdict.reject { background: var(--danger-soft); color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.verdict.fail { background: var(--success-soft); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 35%, transparent); }
+.verdict.info { background: var(--primary-soft); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+
+/* Stacked Breakdown Bar */
+.stack-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+}
+
+/* Charts */
+.chart-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: var(--surface-alt);
+  margin-bottom: 1rem;
+}
+.chart-box svg { width: 100%; height: auto; display: block; }
+
+/* Accessible Step-by-Step Math Formatting */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step-item {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  background: var(--surface-alt);
+}
+
+.step-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
+  color: var(--primary);
+}
+
+.math-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.math-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.math-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+math {
+  font-size: 1.05rem;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  color: var(--text);
+}
+
+.math-result {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* FAQ & Footer */
+.seo-section { margin: 2rem 0 3rem; }
+.faq-item { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.faq-item p { margin: 0; color: var(--text-muted); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+@media print {
+  .site-header, .no-print, .site-footer, .skip-link { display: none !important; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
+
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "One-Way ANOVA & F-Test Calculator",
+    "url": "https://calculators.andrewkennon.com/anova-calculator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-badge">AK</span><span>Step-by-Step Calculators</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/hypothesis-test-calculator">Hypothesis Test</a>
+          <a href="/confidence-interval-calculator">Confidence Interval</a>
+          <a href="/chi-square-calculator">Chi-Square</a>
+          <a class="active" href="/anova-calculator">ANOVA</a>
+          <a href="/binomial-probability-calculator">Binomial</a>
+        </nav>
+        <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="page-head">
+      <h1>One-Way ANOVA &amp; F-Test Calculator</h1>
+      <p>Compare 3 to 5 group means using raw data or summary statistics (<math><mi>n</mi><mo>,</mo><mover><mi>x</mi><mo>&macr;</mo></mover><mo>,</mo><mi>s</mi></math>) with a full ANOVA table, <math><msup><mi>&eta;</mi><mn>2</mn></msup></math> effect size, and <math><mi>F</mi></math>-distribution curve.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabRaw">Raw Group Data</button>
+          <button type="button" class="tab-btn" id="tabSummary">Summary Stats (n, mean, s)</button>
+        </div>
+
+        <div class="field-row" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="anovaK">Number of Groups (k)</label>
+            <select id="anovaK">
+              <option value="3" selected>3 Groups</option>
+              <option value="4">4 Groups</option>
+              <option value="5">5 Groups</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="anovaAlpha">Significance Level (&alpha;)</label>
+            <select id="anovaAlpha">
+              <option value="0.01">0.01 (1%)</option>
+              <option value="0.05" selected>0.05 (5%)</option>
+              <option value="0.10">0.10 (10%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="anovaInputs"></div>
+        <button type="button" class="btn btn-primary" id="calcAnovaBtn" style="width:100%;margin-top:8px;">Calculate ANOVA</button>
+      </div>
+
+      <div class="card">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="label">F-Statistic</div><div class="val" id="outF">&mdash;</div></div>
+          <div class="kpi"><div class="label">P-Value</div><div class="val" id="outP">&mdash;</div></div>
+          <div class="kpi"><div class="label">Effect Size (&eta;&sup2;)</div><div class="val" id="outEta">&mdash;</div></div>
+        </div>
+
+        <div class="verdict" id="anovaVerdict">Enter group data to compute the F-test.</div>
+
+        <div class="svg-box" style="margin-bottom:14px;">
+          <svg id="anovaSvg" viewBox="0 0 560 220" role="img" aria-label="F-distribution curve with shaded right-tail p-value"></svg>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p-value</th></tr>
+            </thead>
+            <tbody id="anovaTableBody"></tbody>
+          </table>
+        </div>
+
+        <h2>Step-by-Step Worked Solution</h2>
+        <div id="anovaSteps"></div>
+      </div>
+    </section>
+
+    <section class="seo-section card">
+      <h2>One-Way ANOVA Guide</h2>
+      <div class="faq-item">
+        <h3>What does a One-Way ANOVA test?</h3>
+        <p>One-Way Analysis of Variance tests the null hypothesis <math><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>&mu;</mi><mn>1</mn></msub><mo>=</mo><msub><mi>&mu;</mi><mn>2</mn></msub><mo>=</mo><mo>&ctdot;</mo><mo>=</mo><msub><mi>&mu;</mi><mi>k</mi></msub></math> against the alternative that at least one group mean differs. It compares variance <strong>between</strong> groups (<math><mi>M</mi><msub><mi>S</mi><mtext>B</mtext></msub></math>) to variance <strong>within</strong> groups (<math><mi>M</mi><msub><mi>S</mi><mtext>W</mtext></msub></math>).</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do you interpret Eta-Squared (&eta;&sup2;)?</h3>
+        <p>Eta-squared (<math><msup><mi>&eta;</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mtext>B</mtext></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mtext>Total</mtext></msub></mrow></mfrac></math>) measures the proportion of total variance in the outcome explained by group membership (0.01 = small, 0.06 = medium, 0.14+ = large).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Andrew Kennon &middot; Free Student &amp; Finance Calculators</span>
+      <span><a href="/">All Calculators</a> &middot; <a href="/privacy-disclosure">Privacy &amp; Disclosure</a></span>
+    </div>
+  </footer>
+
+  <script>
+// Shared accessible UI helpers (theme toggle, ARIA tabs, live regions) + math utilities
+
+(function initAccessibleUI() {
+  const saved = localStorage.getItem('ak_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    // 1. Add Skip to Main Content link automatically if not present
+    if (!document.querySelector('.skip-link')) {
+      const main = document.querySelector('main');
+      if (main) {
+        if (!main.id) main.id = 'main-content';
+        const skip = document.createElement('a');
+        skip.href = `#${main.id}`;
+        skip.className = 'skip-link';
+        skip.textContent = 'Skip to main content';
+        document.body.prepend(skip);
+      }
+    }
+
+    // 2. Theme toggle with aria-pressed
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      const syncBtn = t => {
+        btn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      };
+      syncBtn(saved);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('ak_theme', next);
+        syncBtn(next);
+      });
+    }
+
+    // 3. Sync ARIA role="tab" & aria-selected on all tablists
+    document.querySelectorAll('.tabs').forEach(tablist => {
+      tablist.setAttribute('role', 'tablist');
+      const syncTabs = () => {
+        tablist.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+        });
+      };
+      syncTabs();
+      tablist.addEventListener('click', () => setTimeout(syncTabs, 0));
+    });
+
+    // 4. Add aria-live="polite" to verdict banners
+    document.querySelectorAll('.verdict').forEach(v => {
+      v.setAttribute('aria-live', 'polite');
+      v.setAttribute('role', 'status');
+    });
+  });
+})();
+
+function normalPdf(x) {
+  return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+}
+
+function erf(x) {
+  const sign = x >= 0 ? 1 : -1;
+  const ax = Math.abs(x);
+  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+  const t = 1 / (1 + p * ax);
+  const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax);
+  return sign * y;
+}
+
+function normalCdf(z) {
+  return 0.5 * (1 + erf(z / Math.SQRT2));
+}
+
+function normalInv(p) {
+  if (p <= 0 || p >= 1) return NaN;
+  const a = [-3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2, 1.383577518672690e2, -3.066479806614716e1, 2.506628277459239e0];
+  const b = [-5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2, 6.680131188771972e1, -1.328068155288572e1];
+  const c = [-7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838e0, -2.549732539343734e0, 4.374664141464968e0, 2.938163982698783e0];
+  const d = [7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996e0, 3.754408661907416e0];
+  const plow = 0.02425, phigh = 1 - plow;
+  let q, r;
+  if (p < plow) {
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+           ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  if (phigh < p) {
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+            ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  q = p - 0.5;
+  r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+         (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+
+function logGamma(z) {
+  const g = 7;
+  const p = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+    771.32342877765313, -176.61502916214059, 12.507343278686905,
+    -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7
+  ];
+  if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+  z -= 1;
+  let x = p[0];
+  for (let i = 1; i < g + 2; i++) x += p[i] / (z + i);
+  const t = z + g + 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+
+function betacf(a, b, x) {
+  const MAXIT = 200, EPS = 3e-10, FPMIN = 1e-30;
+  let qab = a + b, qap = a + 1, qam = a - 1;
+  let c = 1, d = 1 - qab * x / qap;
+  if (Math.abs(d) < FPMIN) d = FPMIN;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= MAXIT; m++) {
+    let m2 = 2 * m;
+    let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    let del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < EPS) break;
+  }
+  return h;
+}
+
+function betainc(a, b, x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+  return 1 - bt * betacf(b, a, 1 - x) / b;
+}
+
+function tPdf(x, df) {
+  const c = Math.exp(logGamma((df + 1) / 2) - logGamma(df / 2)) / Math.sqrt(df * Math.PI);
+  return c * Math.pow(1 + (x * x) / df, -(df + 1) / 2);
+}
+
+function tCdf(t, df) {
+  const x = df / (df + t * t);
+  const ib = 0.5 * betainc(df / 2, 0.5, x);
+  return t >= 0 ? 1 - ib : ib;
+}
+
+function tInv(p, df) {
+  if (p <= 0 || p >= 1) return NaN;
+  if (df > 200) return normalInv(p);
+  let low = -50, high = 50;
+  for (let i = 0; i < 60; i++) {
+    const mid = (low + high) / 2;
+    if (tCdf(mid, df) < p) low = mid;
+    else high = mid;
+  }
+  return (low + high) / 2;
+}
+
+function parseRawData(str) {
+  const nums = str.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).map(Number).filter(n => Number.isFinite(n));
+  const n = nums.length;
+  if (n < 2) return null;
+  const mean = nums.reduce((a, b) => a + b, 0) / n;
+  const variance = nums.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
+  return { n, mean, sd: Math.sqrt(variance), nums };
+}
+
+function fmt(n, digits = 4) {
+  if (!Number.isFinite(n)) return '—';
+  return Number(n.toFixed(digits)).toString();
+}
+
+function fmtMoney(n) {
+  if (!Number.isFinite(n)) return '$0';
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+}
+
+function fmtMoney2(n) {
+  if (!Number.isFinite(n)) return '$0.00';
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+}
+
+function fPdf(x, d1, d2) {
+  if (x <= 0 || d1 <= 0 || d2 <= 0) return 0;
+  const logB = logGamma(d1 / 2) + logGamma(d2 / 2) - logGamma((d1 + d2) / 2);
+  const lnVal = (d1 / 2) * Math.log(d1) + (d2 / 2) * Math.log(d2) + (d1 / 2 - 1) * Math.log(x)
+    - ((d1 + d2) / 2) * Math.log(d1 * x + d2) - logB;
+  return Math.exp(lnVal);
+}
+
+function fCdf(x, d1, d2) {
+  if (x <= 0) return 0;
+  const u = (d1 * x) / (d1 * x + d2);
+  return betainc(d1 / 2, d2 / 2, u);
+}
+
+// Helper to render accessible multi-line MathML step blocks
+function stepLines(lines) {
+  return `<div class="math-lines">${lines.map(item => {
+    const tag = Array.isArray(item) ? item[0] : item.tag;
+    const html = Array.isArray(item) ? item[1] : item.html;
+    const cls = (!Array.isArray(item) && item.cls) ? ` ${item.cls}` : '';
+    return `<div class="math-line${cls}"><span class="math-tag">${tag}</span><div>${html}</div></div>`;
+  }).join('')}</div>`;
+}
+
+</script>
+  <script>
+    let anovaMode = 'raw';
+    const defaultRaw = [
+      '82, 85, 88, 79, 91',
+      '74, 77, 72, 80, 75',
+      '90, 94, 89, 92, 95',
+      '81, 83, 78, 84, 80',
+      '86, 88, 85, 90, 87'
+    ];
+    const defaultSum = [
+      { n: 5, mean: 85.0, sd: 4.743 },
+      { n: 5, mean: 75.6, sd: 3.050 },
+      { n: 5, mean: 92.0, sd: 2.550 },
+      { n: 5, mean: 81.2, sd: 2.387 },
+      { n: 5, mean: 87.2, sd: 1.924 }
+    ];
+
+    function renderAnovaInputs() {
+      const k = +document.getElementById('anovaK').value;
+      const box = document.getElementById('anovaInputs');
+      let html = '';
+      for (let i = 0; i < k; i++) {
+        if (anovaMode === 'raw') {
+          html += `
+            <div class="field">
+              <label for="grpRaw${i}">Group ${i + 1} Data (comma or space separated)</label>
+              <input id="grpRaw${i}" type="text" value="${defaultRaw[i]}" />
+            </div>`;
+        } else {
+          const d = defaultSum[i];
+          html += `
+            <div class="field-row" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+              <div class="field"><label for="grpN${i}">Group ${i + 1} n</label><input id="grpN${i}" type="number" min="2" step="1" value="${d.n}" /></div>
+              <div class="field"><label for="grpM${i}">Mean</label><input id="grpM${i}" type="number" step="any" value="${d.mean}" /></div>
+              <div class="field"><label for="grpS${i}">SD (s)</label><input id="grpS${i}" type="number" min="0" step="any" value="${d.sd}" /></div>
+            </div>`;
+        }
+      }
+      box.innerHTML = html;
+      box.querySelectorAll('input').forEach(el => el.addEventListener('input', runAnova));
+    }
+
+    function drawFCurve(F, df1, df2) {
+      const svg = document.getElementById('anovaSvg');
+      const W = 560, H = 220, padL = 42, padR = 20, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxX = Math.max(5.5, F * 1.35, 3.5 + 8 / Math.max(1, df1));
+      const pts = [];
+      let maxY = 0;
+      const steps = 160;
+      for (let i = 0; i <= steps; i++) {
+        const x = (i / steps) * maxX;
+        const y = i === 0 ? 0 : fPdf(x, df1, df2);
+        if (Number.isFinite(y) && y > maxY) maxY = y;
+        pts.push([x, Number.isFinite(y) ? y : 0]);
+      }
+      if (maxY <= 0) maxY = 1;
+      const sx = x => padL + (x / maxX) * plotW;
+      const sy = y => padT + plotH - (y / (maxY * 1.12)) * plotH;
+
+      const linePath = pts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(' ');
+      const shadePts = pts.filter(([x]) => x >= F);
+      let shadePath = '';
+      if (shadePts.length > 0) {
+        const startY = fPdf(F, df1, df2);
+        shadePath = `M${sx(F).toFixed(1)},${sy(0).toFixed(1)} L${sx(F).toFixed(1)},${sy(startY).toFixed(1)} `
+          + shadePts.map(([x, y]) => `L${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(' ')
+          + ` L${sx(maxX).toFixed(1)},${sy(0).toFixed(1)} Z`;
+      }
+
+      const tickCount = 5;
+      let ticks = '';
+      for (let i = 0; i <= tickCount; i++) {
+        const xv = (i / tickCount) * maxX;
+        ticks += `<text x="${sx(xv).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmt(xv, 1)}</text>`;
+      }
+
+      svg.innerHTML = `
+        <line x1="${padL}" y1="${sy(0).toFixed(1)}" x2="${W - padR}" y2="${sy(0).toFixed(1)}" stroke="var(--border)" stroke-width="1.5" />
+        ${shadePath ? `<path d="${shadePath}" fill="rgba(220,38,38,0.28)" />` : ''}
+        <path d="${linePath}" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+        <line x1="${sx(F).toFixed(1)}" y1="${padT}" x2="${sx(F).toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" />
+        <text x="${Math.min(W - padR - 45, sx(F) + 6).toFixed(1)}" y="${padT + 14}" font-size="11" font-weight="700" fill="#dc2626">F = ${fmt(F, 2)}</text>
+        ${ticks}
+      `;
+    }
+
+    function runAnova() {
+      const k = +document.getElementById('anovaK').value;
+      const alpha = +document.getElementById('anovaAlpha').value;
+      const groups = [];
+      for (let i = 0; i < k; i++) {
+        if (anovaMode === 'raw') {
+          const parsed = parseRawData(document.getElementById(`grpRaw${i}`).value);
+          if (!parsed) {
+            document.getElementById('anovaVerdict').textContent = `Group ${i + 1} needs at least 2 valid numbers.`;
+            return;
+          }
+          groups.push(parsed);
+        } else {
+          const n = +document.getElementById(`grpN${i}`).value;
+          const mean = +document.getElementById(`grpM${i}`).value;
+          const sd = +document.getElementById(`grpS${i}`).value;
+          if (!Number.isFinite(n) || n < 2 || !Number.isFinite(mean) || !Number.isFinite(sd) || sd < 0) {
+            document.getElementById('anovaVerdict').textContent = `Check Group ${i + 1} summary inputs (n >= 2, s >= 0).`;
+            return;
+          }
+          groups.push({ n, mean, sd });
+        }
+      }
+
+      const N = groups.reduce((s, g) => s + g.n, 0);
+      const grandMean = groups.reduce((s, g) => s + g.n * g.mean, 0) / N;
+      const ssBetween = groups.reduce((s, g) => s + g.n * ((g.mean - grandMean) ** 2), 0);
+      const ssWithin = groups.reduce((s, g) => s + (g.n - 1) * (g.sd ** 2), 0);
+      const ssTotal = ssBetween + ssWithin;
+      const dfB = k - 1;
+      const dfW = N - k;
+      const dfT = N - 1;
+      const msB = ssBetween / dfB;
+      const msW = ssWithin / dfW;
+      const F = msW > 0 ? msB / msW : 0;
+      const pVal = msW > 0 ? Math.max(0, 1 - fCdf(F, dfB, dfW)) : 0;
+      const etaSq = ssTotal > 0 ? ssBetween / ssTotal : 0;
+
+      document.getElementById('outF').textContent = fmt(F, 4);
+      document.getElementById('outP').textContent = pVal < 0.0001 ? '< 0.0001' : fmt(pVal, 4);
+      document.getElementById('outEta').textContent = `${fmt(etaSq * 100, 1)}%`;
+
+      const vEl = document.getElementById('anovaVerdict');
+      const reject = pVal < alpha;
+      vEl.className = `verdict ${reject ? 'reject' : 'fail'}`;
+      vEl.textContent = reject
+        ? `Reject H₀ at α = ${alpha} (p = ${pVal < 0.0001 ? '< 0.0001' : fmt(pVal, 4)}). At least one group mean differs significantly.`
+        : `Fail to reject H₀ at α = ${alpha} (p = ${fmt(pVal, 4)}). Insufficient evidence of a difference among group means.`;
+
+      document.getElementById('anovaTableBody').innerHTML = `
+        <tr><td>Between Groups</td><td>${fmt(ssBetween, 3)}</td><td>${dfB}</td><td>${fmt(msB, 3)}</td><td><strong>${fmt(F, 4)}</strong></td><td><strong>${pVal < 0.0001 ? '< 0.0001' : fmt(pVal, 4)}</strong></td></tr>
+        <tr><td>Within Groups (Error)</td><td>${fmt(ssWithin, 3)}</td><td>${dfW}</td><td>${fmt(msW, 3)}</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>${fmt(ssTotal, 3)}</strong></td><td><strong>${dfT}</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+      `;
+
+      drawFCurve(F, dfB, dfW);
+
+      const ssbTerms = groups.map(g => `${g.n}(${fmt(g.mean, 2)} - ${fmt(grandMean, 2)})^2`).join(' + ');
+      const sswTerms = groups.map(g => `${g.n - 1}(${fmt(g.sd, 2)})^2`).join(' + ');
+
+      document.getElementById('anovaSteps').innerHTML = `
+        <div class="step"><strong>Step 1: Grand Mean (<math><mover><mi>X</mi><mo>&macr;</mo></mover></math>) &amp; Degrees of Freedom</strong>
+          ${stepLines([
+            ['Grand Mean', `<math><mover><mi>X</mi><mo>&macr;</mo></mover><mo>=</mo><mfrac><mrow><mo>&Sigma;</mo><msub><mi>n</mi><mi>i</mi></msub><msub><mover><mi>x</mi><mo>&macr;</mo></mover><mi>i</mi></msub></mrow><mi>N</mi></mfrac><mo>=</mo><mfrac><mn>${fmt(groups.reduce((s, g) => s + g.n * g.mean, 0), 2)}</mn><mn>${N}</mn></mfrac><mo>=</mo><mn>${fmt(grandMean, 4)}</mn></math>`],
+            ['df', `<math><msub><mi>df</mi><mtext>B</mtext></msub><mo>=</mo><mi>k</mi><mo>&minus;</mo><mn>1</mn><mo>=</mo><mn>${k}</mn><mo>&minus;</mo><mn>1</mn><mo>=</mo><mn>${dfB}</mn><mo>,</mo><mspace width="1em"/><msub><mi>df</mi><mtext>W</mtext></msub><mo>=</mo><mi>N</mi><mo>&minus;</mo><mi>k</mi><mo>=</mo><mn>${N}</mn><mo>&minus;</mo><mn>${k}</mn><mo>=</mo><mn>${dfW}</mn></math>`]
+          ])}
+        </div>
+        <div class="step"><strong>Step 2: Sum of Squares Between (<math><mi>S</mi><msub><mi>S</mi><mtext>B</mtext></msub></math>) &amp; Within (<math><mi>S</mi><msub><mi>S</mi><mtext>W</mtext></msub></math>)</strong>
+          ${stepLines([
+            ['Formula', `<math><mi>S</mi><msub><mi>S</mi><mtext>B</mtext></msub><mo>=</mo><mo>&Sigma;</mo><msub><mi>n</mi><mi>i</mi></msub><msup><mrow><mo>(</mo><msub><mover><mi>x</mi><mo>&macr;</mo></mover><mi>i</mi></msub><mo>&minus;</mo><mover><mi>X</mi><mo>&macr;</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></math>`],
+            ['Plug In', `<math><mi>S</mi><msub><mi>S</mi><mtext>B</mtext></msub><mo>=</mo><mtext>${ssbTerms}</mtext><mo>=</mo><mn>${fmt(ssBetween, 4)}</mn></math>`],
+            ['Within', `<math><mi>S</mi><msub><mi>S</mi><mtext>W</mtext></msub><mo>=</mo><mo>&Sigma;</mo><mo>(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>&minus;</mo><mn>1</mn><mo>)</mo><msubsup><mi>s</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mtext>${sswTerms}</mtext><mo>=</mo><mn>${fmt(ssWithin, 4)}</mn></math>`]
+          ])}
+        </div>
+        <div class="step"><strong>Step 3: Mean Squares (<math><mi>M</mi><msub><mi>S</mi><mtext>B</mtext></msub><mo>,</mo><mi>M</mi><msub><mi>S</mi><mtext>W</mtext></msub></math>)</strong>
+          ${stepLines([
+            ['MS Between', `<math><mi>M</mi><msub><mi>S</mi><mtext>B</mtext></msub><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mtext>B</mtext></msub></mrow><msub><mi>df</mi><mtext>B</mtext></msub></mfrac><mo>=</mo><mfrac><mn>${fmt(ssBetween, 4)}</mn><mn>${dfB}</mn></mfrac><mo>=</mo><mn>${fmt(msB, 4)}</mn></math>`],
+            ['MS Within', `<math><mi>M</mi><msub><mi>S</mi><mtext>W</mtext></msub><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mtext>W</mtext></msub></mrow><msub><mi>df</mi><mtext>W</mtext></msub></mfrac><mo>=</mo><mfrac><mn>${fmt(ssWithin, 4)}</mn><mn>${dfW}</mn></mfrac><mo>=</mo><mn>${fmt(msW, 4)}</mn></math>`]
+          ])}
+        </div>
+        <div class="step"><strong>Step 4: Compute F-Statistic, P-Value &amp; Effect Size</strong>
+          ${stepLines([
+            ['Formula', `<math><mi>F</mi><mo>=</mo><mfrac><mrow><mi>M</mi><msub><mi>S</mi><mtext>B</mtext></msub></mrow><mrow><mi>M</mi><msub><mi>S</mi><mtext>W</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mn>${fmt(msB, 4)}</mn><mn>${fmt(msW, 4)}</mn></mfrac><mo>=</mo><mn>${fmt(F, 4)}</mn></math>`],
+            ['P-Value', `<math><mi>p</mi><mo>=</mo><mi>P</mi><mo>(</mo><msub><mi>F</mi><mrow><mn>${dfB}</mn><mo>,</mo><mn>${dfW}</mn></mrow></msub><mo>&ge;</mo><mn>${fmt(F, 4)}</mn><mo>)</mo><mo>=</mo><mn>${pVal < 0.0001 ? '< 0.0001' : fmt(pVal, 4)}</mn></math>`],
+            ['Effect Size', `<math><msup><mi>&eta;</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mi>S</mi><msub><mi>S</mi><mtext>B</mtext></msub></mrow><mrow><mi>S</mi><msub><mi>S</mi><mtext>Total</mtext></msub></mrow></mfrac><mo>=</mo><mfrac><mn>${fmt(ssBetween, 4)}</mn><mn>${fmt(ssTotal, 4)}</mn></mfrac><mo>=</mo><mn>${fmt(etaSq, 4)}</mn></math>`]
+          ])}
+        </div>
+      `;
+    }
+
+    document.getElementById('tabRaw').addEventListener('click', () => {
+      anovaMode = 'raw';
+      document.getElementById('tabRaw').classList.add('active');
+      document.getElementById('tabSummary').classList.remove('active');
+      renderAnovaInputs(); runAnova();
+    });
+    document.getElementById('tabSummary').addEventListener('click', () => {
+      anovaMode = 'summary';
+      document.getElementById('tabSummary').classList.add('active');
+      document.getElementById('tabRaw').classList.remove('active');
+      renderAnovaInputs(); runAnova();
+    });
+    document.getElementById('anovaK').addEventListener('change', () => { renderAnovaInputs(); runAnova(); });
+    document.getElementById('anovaAlpha').addEventListener('change', runAnova);
+    document.getElementById('calcAnovaBtn').addEventListener('click', runAnova);
+    renderAnovaInputs(); runAnova();
+  </script>
+</body>
+</html>
